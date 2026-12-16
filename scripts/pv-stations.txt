@@ -1,0 +1,4 @@
+# Ports Victoria wind stations (id|name|lat|lon|dashboard uid|wind data path)
+# Source page: https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/
+# Position is the page's own map reference for "Geelong" (-38 10.77', 144 35.77').
+pv_geelong|Geelong (Wilson Spit)|-38.1795|144.5962|fd52d69f-5898-48b3-b782-2cbac71b39be|au_vic_portphillip/upstream/measured/wind/_failover_wind_wilsonspit

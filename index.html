@@ -88,7 +88,6 @@ const WEB_SITES=[ // sites with no data feed: arrows are model estimates for the
  ["WillyWeather – Rippleside",-38.1167,144.3500,"http://wind.willyweather.com.au/vic/barwon/rippleside.html","Forecast site"],
  ["Windguru – Geelong",-38.15,144.46,"http://www.windguru.cz/int/index.php?sc=520927","Forecast site"],
  ["WillyWeather – West Channel Pile",-38.2833,144.7667,"https://wind.willyweather.com.au/vic/mornington-peninsula/west-channel-pile-light.html","Observation site (Port Phillip heads)"],
- ["Ports Victoria – Corio Bay",-38.07,144.66,"https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/","Waves & wind page"],
  ["BayWinds – Grovedale",-38.21,144.31,"https://www.baywx.com.au","Graphs of BOM + club stations"]];
 const BEACON={name:"RGYC No. 10 Beacon (Hopetoun #10)",lat:-38.12328,lon:144.40202,
   page:"https://rgyc.com.au/wind/10_beacon.htm",img:"https://rgyc.com.au/wind/10_beacon.jpg"};
@@ -166,6 +165,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 const layers={
  beacon:{label:"RGYC No. 10 Beacon",note:"Measured · club display",group:L.layerGroup()},
  bom:{label:"BOM stations",note:"Measured · updated via GitHub Action",group:L.layerGroup()},
+ pv:{label:"Ports Victoria (Geelong)",note:"Measured · Wilson Spit, via GitHub Action",group:L.layerGroup()},
  wu:{label:"Weather Underground stations",note:"Measured · needs an API key (see below)",group:L.layerGroup()},
  om:{label:"Open-Meteo model grid",note:"Modelled · live in browser",group:L.layerGroup()},
  web:{label:"Other wind sites",note:"Model estimate at each site + link",group:L.layerGroup()}};
@@ -225,6 +225,20 @@ async function loadBOM(){
   }catch(e){setInfo("bom","No data yet (run the GitHub Action)");return false}
 }
 
+/* ---------- Ports Victoria wind (OMC PortWeather) via data/pv.json ---------- */
+async function loadPV(){
+  const g=layers.pv.group;
+  try{
+    const r=await fetch("data/pv.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
+    g.clearLayers();let n=0;
+    for(const s of d.stations||[]){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN;
+      const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
+      addLoc("pv",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:"Measured · Ports Victoria wind station",
+        res24:"Ports Victoria readings, about 10-minute points.",res1:"Ports Victoria readings.",
+        extra:link("https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/","Ports Victoria – tides, waves, wind & weather")+`<div class="note">Data published by Ports Victoria via OMC International PortWeather.</div>`},stale);}
+    setInfo("pv",n?`Measured · ${n} station · ${ago(d.updated)}`:"No stations returned");return true;
+  }catch(e){setInfo("pv","Not available right now");return false}
+}
 /* ---------- Weather Underground PWS via data/wu.json (written by the Action when a WU_API_KEY secret exists) ---------- */
 async function loadWU(){
   const g=layers.wu.group;
@@ -269,7 +283,7 @@ async function loadBeacon(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  await Promise.all([loadOM(),loadBOM(),loadBeacon(),loadWU(),loadLogs()]);
+  await Promise.all([loadOM(),loadBOM(),loadBeacon(),loadPV(),loadWU(),loadLogs()]);
   $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
 }
 loadAll();setInterval(loadAll,5*60*1000);

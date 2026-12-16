@@ -21,6 +21,9 @@ TO_ROWS='.[] | select(.[0] != null and .[6] != null)
 # RGYC beacon history
 [ -s data/rgyc_hist.json ] && jq -r '[.[] | [.t,"rgyc","beacon10","RGYC No.10 Beacon",-38.12328,144.40202,.kn,.gust,.dir]] | '"$TO_ROWS" data/rgyc_hist.json >> /tmp/rows.txt
 
+# Ports Victoria (Geelong Wilson Spit)
+[ -s data/pv.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"pv",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/pv.json >> /tmp/rows.txt
+
 # Weather Underground (only exists when WU_API_KEY is set)
 [ -s data/wu.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"wu",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/wu.json >> /tmp/rows.txt
 
