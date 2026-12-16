@@ -174,6 +174,7 @@ const panel=$("#panel");
 for(const k in layers){const on=saved[k]!==false;layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily wind logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
+panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:13px"><a href="https://joshua-tas.github.io/derwent-wind/" style="color:#1e6fe0;font-weight:600">Derwent / Hobart wind ↗</a></div>`);
 panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;layers[k].on=e.target.checked;
   e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group);
   localStorage.setItem("layers",JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))))});
