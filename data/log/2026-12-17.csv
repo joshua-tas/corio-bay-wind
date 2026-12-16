@@ -451,4 +451,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T21:30:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,13,15,0
 2026-12-16T21:30:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,19.2,26.2,181
 2026-12-16T21:33:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,18.5,22.6,182
+2026-12-16T21:35:00Z,bom,94847,Point Wilson,-38.102,144.543,19,24,180
+2026-12-16T21:37:00Z,bom,94854,Avalon,-38.039,144.475,19,31,202.5
+2026-12-16T21:39:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,20.7,26.5,190
 2026-12-16T21:39:58Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,13.5,16,195
