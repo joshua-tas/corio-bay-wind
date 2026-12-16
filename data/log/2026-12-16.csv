@@ -1051,3 +1051,19 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T10:48:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,5.7,7.2,76
 2026-12-16T10:51:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,6.2,7.5,66
 2026-12-16T10:51:01Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,6.9,8,53
+2026-12-16T10:54:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,6.5,7.9,61
+2026-12-16T11:00:00Z,openmeteo,om0,Geelong / Corio,-38.13708,144.33961,4.6,11.7,42
+2026-12-16T11:00:00Z,openmeteo,om1,Mid Corio Bay,-38.207382,144.53441,6.2,10.9,55
+2026-12-16T11:00:00Z,openmeteo,om10,WillyWeather - Rippleside,-38.13708,144.33961,4.6,11.7,42
+2026-12-16T11:00:00Z,openmeteo,om11,Windguru - Geelong,-38.207382,144.41295,4.1,9.1,40
+2026-12-16T11:00:00Z,openmeteo,om12,WillyWeather - West Channel Pile,-38.207382,144.65587,7.1,12.1,63
+2026-12-16T11:00:00Z,openmeteo,om13,Ports Victoria - Corio Bay,-37.996487,144.55644,3.9,6.2,44
+2026-12-16T11:00:00Z,openmeteo,om14,BayWinds - Grovedale,-38.207382,144.29149,3.5,9.5,39
+2026-12-16T11:00:00Z,openmeteo,om2,Point Wilson (model),-37.996487,144.55644,3.9,6.2,44
+2026-12-16T11:00:00Z,openmeteo,om3,Clifton Springs,-38.207382,144.65587,7.1,12.1,63
+2026-12-16T11:00:00Z,openmeteo,om4,Portarlington,-38.207382,144.65587,7.1,12.1,63
+2026-12-16T11:00:00Z,openmeteo,om5,Bay centre-east,-38.207382,144.65587,7.1,12.1,63
+2026-12-16T11:00:00Z,openmeteo,om6,Indented Head,-38.27768,144.4865,5.5,11.1,44
+2026-12-16T11:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,3.2,8.2,38
+2026-12-16T11:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,4.6,11.7,42
+2026-12-16T11:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,4.9,10.1,47
