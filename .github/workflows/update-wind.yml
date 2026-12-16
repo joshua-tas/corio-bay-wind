@@ -1,0 +1,29 @@
+name: Update wind data
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-wind
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OCR tools
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr imagemagick jq
+      - name: Fetch BOM + RGYC beacon data
+        run: bash scripts/update-data.sh
+      - name: Commit if changed
+        run: |
+          git config user.name "wind-bot"
+          git config user.email "wind-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Update wind data" && git push)
