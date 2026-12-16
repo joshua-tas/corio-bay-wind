@@ -1,7 +1,9 @@
 {
   "ok": true,
-  "kn": 7.0,
-  "dir": 72,
-  "time": "2026-12-16T03:19:59Z",
+  "kn": 8.1,
+  "dir": 61,
+  "gust": null,
+  "min": 6,
+  "time": "2026-12-16T03:49:59Z",
   "source": "boxes"
 }
