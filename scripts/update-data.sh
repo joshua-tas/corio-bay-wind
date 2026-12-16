@@ -29,26 +29,32 @@ jq --arg now "$NOW" '{updated:$now,stations:.}' /tmp/bom_stations.json > data/bo
 echo "bom.json: $(jq '.stations|length' data/bom.json) stations"
 
 # ---- RGYC beacon via OCR of the club's display image (798x584 screenshot) ----
+# The club display sometimes shows blank Wind Speed / Head boxes between redraws,
+# so retry a few times and keep the last good reading if every attempt is blank.
 IM=$(command -v magick || command -v convert || true)
 if [ -z "$IM" ] || ! command -v tesseract >/dev/null; then
   echo "imagemagick/tesseract missing: skipping beacon OCR"; exit 0
 fi
-curl -sf -m 25 -A "$UA" -D /tmp/rg.h -o /tmp/rg.jpg "https://rgyc.com.au/wind/10_beacon.jpg" || { echo '{"ok":false,"reason":"download failed"}' > data/rgyc.json; exit 0; }
-LM=$(grep -i '^last-modified:' /tmp/rg.h | cut -d' ' -f2- | tr -d '\r')
-TIME=$(date -u -d "$LM" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "$NOW")
 ocr(){ # x y w h whitelist
   $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -colorspace Gray -resize 500% -threshold 55% -bordercolor white -border 20 /tmp/c.png
   tesseract /tmp/c.png - --psm 7 -c tessedit_char_whitelist="$5" 2>/dev/null | tr -d ' \n'; }
-KN=$(ocr 612 151 68 25 0123456789.)
-DIR=$(ocr 612 180 52 25 0123456789)
-if echo "$KN" | grep -Eq '^[0-9]{1,2}\.[0-9]$' && echo "$DIR" | grep -Eq '^[0-9]{3}$' && [ "$DIR" -le 360 ]; then
+GOT=0; KN=""; DIR=""; TIME="$NOW"
+for attempt in 1 2 3 4 5 6; do
+  if curl -sf -m 25 -A "$UA" -D /tmp/rg.h -o /tmp/rg.jpg "https://rgyc.com.au/wind/10_beacon.jpg"; then
+    LM=$(grep -i '^last-modified:' /tmp/rg.h | cut -d' ' -f2- | tr -d '\r')
+    TIME=$(date -u -d "$LM" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "$NOW")
+    KN=$(ocr 612 151 68 25 0123456789.)
+    DIR=$(ocr 612 180 52 25 0123456789)
+    if echo "$KN" | grep -Eq '^[0-9]{1,2}\.[0-9]$' && echo "$DIR" | grep -Eq '^[0-9]{3}$' && [ "$((10#$DIR))" -le 360 ]; then GOT=1; break; fi
+  fi
+  echo "beacon attempt $attempt unreadable (kn='$KN' dir='$DIR')" >&2
+  sleep 15
+done
+if [ "$GOT" = 1 ]; then
   jq -n --argjson kn "$KN" --argjson dir "$((10#$DIR))" --arg t "$TIME" '{ok:true,kn:$kn,dir:$dir,time:$t}' > data/rgyc.json
+elif [ -s data/rgyc.json ] && jq -e '.ok==true' data/rgyc.json >/dev/null 2>&1; then
+  echo "keeping previous good beacon reading"
 else
-  jq -n --arg kn "$KN" --arg dir "$DIR" --arg t "$TIME" '{ok:false,reason:"unreadable",raw_kn:$kn,raw_dir:$dir,time:$t}' > data/rgyc.json
+  jq -n --arg t "$NOW" '{ok:false,reason:"unreadable",time:$t}' > data/rgyc.json
 fi
 cat data/rgyc.json
-
-# ---- temporary debug output (remove once OCR works) ----
-{ echo "IM=$IM"; $IM -version | head -1; tesseract --version 2>&1 | head -2; file /tmp/rg.jpg; ls -l /tmp/rg.jpg /tmp/c.png;
-  echo "--- tess on last crop (dir):"; tesseract /tmp/c.png - --psm 7 -c tessedit_char_whitelist=0123456789 2>&1; } > data/debug.txt 2>&1
-cp /tmp/rg.jpg data/debug.jpg; cp /tmp/c.png data/debug_crop.png
