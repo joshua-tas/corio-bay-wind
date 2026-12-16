@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "kn": 8.1,
-  "dir": 61,
-  "gust": null,
-  "min": 6,
-  "time": "2026-12-16T03:49:59Z",
+  "kn": 9.0,
+  "dir": 62,
+  "gust": 6,
+  "min": 3,
+  "time": "2026-12-16T04:23:00Z",
   "source": "boxes"
 }
