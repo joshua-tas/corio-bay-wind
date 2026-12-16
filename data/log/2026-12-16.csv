@@ -1024,6 +1024,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T10:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,3.3,10.3,71
 2026-12-16T10:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,2.8,10.3,74
 2026-12-16T10:00:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,7.9,9,83
+2026-12-16T10:03:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,8,9.5,81
 2026-12-16T10:06:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,8.5,10.5,79
 2026-12-16T10:06:59Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,5.7,6,118
 2026-12-16T10:09:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.4,10.6,78
@@ -1034,3 +1035,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T10:22:00Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,4.3,5,88
 2026-12-16T10:24:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.7,11.3,62
 2026-12-16T10:27:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.6,11.3,59
+2026-12-16T10:30:00Z,bom,94846,Aireys Inlet,-38.458,144.100,3,4,22.5
+2026-12-16T10:30:00Z,bom,94847,Point Wilson,-38.102,144.543,9,12,67.5
+2026-12-16T10:30:00Z,bom,94853,South Channel Island,-38.309,144.813,17,18,67.5
+2026-12-16T10:30:00Z,bom,94854,Avalon,-38.039,144.475,6,8,67.5
+2026-12-16T10:30:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,2,3,157.5
+2026-12-16T10:30:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,7,8,112.5
+2026-12-16T10:30:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.4,10.9,63
+2026-12-16T10:36:01Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,4.6,8,61
