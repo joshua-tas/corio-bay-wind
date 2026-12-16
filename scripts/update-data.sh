@@ -50,8 +50,10 @@ fi
 ocr(){ tesseract "$1" - --psm 7 -c tessedit_char_whitelist="$2" 2>/dev/null | tr -d ' \n'; }
 box(){ # x y w h whitelist
   $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -colorspace Gray -resize 500% -threshold 55% -bordercolor white -border 20 /tmp/c.png; ocr /tmp/c.png "$5"; }
-redtext(){ # x y w h whitelist  (red digits on black)
-  $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -channel R -separate -negate -resize 500% -threshold 60% -bordercolor white -border 20 /tmp/c.png; ocr /tmp/c.png "$5"; }
+ocr_psm(){ tesseract "$1" - --psm "$3" -c tessedit_char_whitelist="$2" 2>/dev/null | tr -d " \n"; }
+redtext(){ # x y w h whitelist  (red digits on black); tries several segmentation modes (single digits fail on psm 7)
+  $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -channel R -separate -negate -resize 500% -threshold 60% -trim +repage -bordercolor white -border 30 /tmp/c.png
+  local r p; for p in 7 8 10 13; do r=$(ocr_psm /tmp/c.png "$5" $p); [ -n "$r" ] && { echo "$r"; return; }; done; }
 wedge(){ # compass degrees of the red wedge on the dial ring (dial centre ~ 206,253)
   $IM /tmp/rg.jpg -crop 320x320+46+93 +repage -fx 'r>0.78&&g<0.3&&b<0.3?1:0' -colorspace Gray -depth 8 txt:- | awk -v cx=160 -v cy=160 '
     NR>1 { split($1,a,","); x=a[1]; y=a[2]+0; v=$2; gsub(/[^0-9]/,"",v);
