@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Writes data/bom.json (BOM coastal stations) and data/rgyc.json (RGYC No.10 Beacon, via OCR).
-# Needs: curl, jq. Optional for beacon: imagemagick (convert/magick) + tesseract.
+# Writes data/bom.json (BOM coastal stations) and data/rgyc.json (RGYC No.10 Beacon, read from the club's display image).
+# Needs: curl, jq. For the beacon: imagemagick (magick/convert), tesseract, awk.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p data
@@ -28,30 +28,43 @@ done <<< "$STATIONS"
 jq --arg now "$NOW" '{updated:$now,stations:.}' /tmp/bom_stations.json > data/bom.json
 echo "bom.json: $(jq '.stations|length' data/bom.json) stations"
 
-# ---- RGYC beacon via OCR of the club's display image (798x584 screenshot) ----
-# The club display sometimes shows blank Wind Speed / Head boxes between redraws,
-# so retry a few times and keep the last good reading if every attempt is blank.
+# ---- RGYC beacon: read the club's 798x584 display screenshot ----
+# The "Wind Speed"/"Head (True)" boxes are often blank, so there are two readers:
+#  1) the boxes (speed + true heading, exact) when they are filled;
+#  2) otherwise the big red knots number in the dial (OCR) and the red wedge angle on the dial ring (about +/-5 deg).
 IM=$(command -v magick || command -v convert || true)
 if [ -z "$IM" ] || ! command -v tesseract >/dev/null; then
   echo "imagemagick/tesseract missing: skipping beacon OCR"; exit 0
 fi
-ocr(){ # x y w h whitelist
-  $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -colorspace Gray -resize 500% -threshold 55% -bordercolor white -border 20 /tmp/c.png
-  tesseract /tmp/c.png - --psm 7 -c tessedit_char_whitelist="$5" 2>/dev/null | tr -d ' \n'; }
-GOT=0; KN=""; DIR=""; TIME="$NOW"
-for attempt in 1 2 3 4 5 6; do
+ocr(){ # file whitelist
+  tesseract "$1" - --psm 7 -c tessedit_char_whitelist="$2" 2>/dev/null | tr -d ' \n'; }
+box(){ # x y w h whitelist
+  $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -colorspace Gray -resize 500% -threshold 55% -bordercolor white -border 20 /tmp/c.png; ocr /tmp/c.png "$5"; }
+bignum(){ # red-on-black centre number
+  $IM /tmp/rg.jpg -crop 130x60+142+190 +repage -channel R -separate -negate -resize 500% -threshold 60% -bordercolor white -border 20 /tmp/c.png; ocr /tmp/c.png 0123456789.; }
+wedge(){ # compass degrees of the red wedge on the dial ring (dial centre ~ 206,253)
+  $IM /tmp/rg.jpg -crop 320x320+46+93 +repage -fx 'r>0.78&&g<0.3&&b<0.3?1:0' -colorspace Gray -depth 8 txt:- | awk -v cx=160 -v cy=160 '
+    NR>1 { split($1,a,","); x=a[1]; y=a[2]+0; v=$2; gsub(/[^0-9]/,"",v);
+      if (v+0>128) { dx=x-cx; dy=y-cy; r=sqrt(dx*dx+dy*dy); if (r>100 && r<142) { sx+=dx; sy+=dy; n++ } } }
+    END { if (n>20) { a=atan2(sx,-sy)*180/3.14159265; if (a<0) a+=360; printf "%d", a+0.5 } }'; }
+okkn(){ echo "$1" | grep -Eq '^[0-9]{1,2}\.[0-9]$'; }
+okdir(){ echo "$1" | grep -Eq '^[0-9]{1,3}$' && [ "$((10#$1))" -le 360 ]; }
+
+GOT=0; KN=""; DIR=""; SRC=""; TIME="$NOW"
+for attempt in 1 2 3; do
   if curl -sf -m 25 -A "$UA" -D /tmp/rg.h -o /tmp/rg.jpg "https://rgyc.com.au/wind/10_beacon.jpg"; then
     LM=$(grep -i '^last-modified:' /tmp/rg.h | cut -d' ' -f2- | tr -d '\r')
     TIME=$(date -u -d "$LM" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "$NOW")
-    KN=$(ocr 612 151 68 25 0123456789.)
-    DIR=$(ocr 612 180 52 25 0123456789)
-    if echo "$KN" | grep -Eq '^[0-9]{1,2}\.[0-9]$' && echo "$DIR" | grep -Eq '^[0-9]{3}$' && [ "$((10#$DIR))" -le 360 ]; then GOT=1; break; fi
+    KN=$(box 612 151 68 25 0123456789.); DIR=$(box 612 180 52 25 0123456789)
+    if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=boxes; break; fi
+    KN=$(bignum); DIR=$(wedge)
+    if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=dial; break; fi
   fi
   echo "beacon attempt $attempt unreadable (kn='$KN' dir='$DIR')" >&2
-  sleep 15
+  sleep 10
 done
 if [ "$GOT" = 1 ]; then
-  jq -n --argjson kn "$KN" --argjson dir "$((10#$DIR))" --arg t "$TIME" '{ok:true,kn:$kn,dir:$dir,time:$t}' > data/rgyc.json
+  jq -n --argjson kn "$KN" --argjson dir "$((10#$DIR))" --arg t "$TIME" --arg src "$SRC" '{ok:true,kn:$kn,dir:$dir,time:$t,source:$src}' > data/rgyc.json
 elif [ -s data/rgyc.json ] && jq -e '.ok==true' data/rgyc.json >/dev/null 2>&1; then
   echo "keeping previous good beacon reading"
 else
