@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Corio Wind">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0b2545">
 <title>Corio Bay Wind</title>
 <link rel="manifest" href="manifest.json">
@@ -14,20 +15,21 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;background:#0b2545;overscroll-behavior:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;background:#0b2545;overscroll-behavior:none;-webkit-touch-callout:none}
 #map{position:absolute;inset:0}
 .bar{position:absolute;z-index:1000;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 6px) 10px 8px;
   background:linear-gradient(#0b2545ee,#0b254500);color:#fff;display:flex;align-items:center;gap:8px;pointer-events:none}
 .bar b{font-size:16px}.bar span{font-size:12px;opacity:.85;flex:1}
 .btn{pointer-events:auto;border:0;border-radius:8px;background:#ffffffee;padding:7px 10px;font:600 13px inherit;color:#0b2545}
 .panel{position:absolute;z-index:1000;right:10px;top:calc(env(safe-area-inset-top) + 48px);background:#fffffff2;border-radius:10px;
-  padding:8px 10px;box-shadow:0 2px 8px #0005;max-width:260px;display:none}
+  padding:8px 10px;box-shadow:0 2px 8px #0005;max-width:270px;display:none}
 .panel.open{display:block}
 .panel label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
 .panel small{display:block;color:#666;font-size:11px;margin-left:26px;margin-top:-3px}
 .panel input{width:18px;height:18px}
 .legend{position:absolute;z-index:1000;left:10px;bottom:calc(env(safe-area-inset-bottom) + 22px);background:#fffffff2;border-radius:10px;padding:7px 10px;font-size:12px;box-shadow:0 2px 8px #0005}
+body.sheet-open .legend{display:none}
 .legend .ramp{height:10px;width:170px;border-radius:5px;border:1px solid #888;background:linear-gradient(90deg,#fff 0%,#1e6fe0 50%,#e0201b 100%);margin:3px 0 2px}
 .legend .tk{display:flex;justify-content:space-between;width:170px;color:#444}
 .wm{text-align:center;width:50px;margin:-34px 0 0 -25px;pointer-events:auto}
@@ -35,10 +37,31 @@ html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;back
   text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 4px #fff}
 .wm svg{display:block;margin:0 auto;filter:drop-shadow(0 0 1px #000)}
 .wm.stale{opacity:.45}
-.pin{font-size:20px;text-shadow:0 0 3px #fff,0 0 3px #fff;margin:-12px 0 0 -10px}
-.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45}
-.leaflet-popup-content img{width:100%;border-radius:4px;margin-top:6px}
+.wm.ring svg{filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 2px #f5a800)}
+.pin{font-size:28px;color:#f5a800;text-shadow:0 0 3px #000;margin:-16px 0 0 -14px}
 .leaflet-top.leaflet-left{top:calc(env(safe-area-inset-top) + 44px)}
+/* detail sheet */
+.sheet{position:fixed;z-index:1100;left:0;right:0;bottom:0;max-height:68vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;
+  box-shadow:0 -4px 16px #0006;padding:12px 14px calc(env(safe-area-inset-bottom) + 16px);transform:translateY(105%);transition:transform .22s ease;-webkit-overflow-scrolling:touch}
+.sheet.open{transform:none}
+.sheet h3{margin:0 28px 2px 0;font-size:17px}
+.sheet .sub{color:#666;font-size:12px;margin-bottom:8px}
+.sheet h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#0b2545}
+.sheet .x{position:absolute;right:10px;top:8px;border:0;background:#eef1f5;border-radius:50%;width:30px;height:30px;font-size:16px;color:#333}
+.now{display:flex;align-items:center;gap:10px;background:#f3f6fb;border-radius:10px;padding:8px 10px}
+.now svg{flex:none}
+.now .big{font:800 24px -apple-system,system-ui,sans-serif;line-height:1}
+.now .txt{font-size:13px;color:#333}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0}
+.stats div{background:#f3f6fb;border-radius:8px;padding:6px 8px;text-align:center}
+.stats b{display:block;font-size:17px}.stats span{font-size:11px;color:#666}
+.chart{width:100%;height:auto;display:block}
+.note{font-size:11px;color:#777;margin:2px 0}
+.links a{color:#1e6fe0;font-weight:600;text-decoration:none;margin-right:12px}
+.sheet img.live{width:100%;border-radius:6px;margin:8px 0 2px}
+.leg{font-size:11px;color:#555;display:flex;gap:12px;margin-top:2px}
+.leg i{display:inline-block;width:14px;height:0;border-top:3px solid #1e6fe0;vertical-align:middle;margin-right:4px}
+.leg i.g{border-top:2px dashed #e0201b}
 </style>
 </head>
 <body>
@@ -46,27 +69,27 @@ html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;back
 <div class="bar"><b>Corio Bay wind</b><span id="status">Loading…</span>
   <button class="btn" id="refresh">↻</button><button class="btn" id="layersBtn">Layers</button></div>
 <div class="panel" id="panel"></div>
-<div class="legend"><b>Knots</b> · arrow points downwind
+<div class="legend"><b>Knots</b> · arrow points downwind · tap one for graphs
   <div class="ramp"></div><div class="tk"><span>0</span><span>14</span><span>28+</span></div></div>
+<div class="sheet" id="sheet"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
 /* ---------- config ---------- */
-const OM_POINTS=[ // Open-Meteo model grid (modelled, not measured)
- ["Geelong / Corio",-38.12,144.38],["Mid Corio Bay",-38.20,144.48],["Point Wilson",-38.10,144.52],
+const TZ="Australia/Melbourne";
+const OM_GRID=[ // Open-Meteo model grid (modelled, not measured)
+ ["Geelong / Corio",-38.12,144.38],["Mid Corio Bay",-38.20,144.48],["Point Wilson (model)",-38.10,144.52],
  ["Clifton Springs",-38.17,144.62],["Portarlington",-38.25,144.68],["Bay centre-east",-38.15,144.72],
  ["Indented Head",-38.28,144.52],["Barwon Heads",-38.30,144.35]];
-const WEB_SITES=[ // no API: link-out pins (approximate positions)
- ["Windy.app – Corio Bay",-38.14,144.34,"https://windy.app/forecast2/spot/272629/Corio%20Bay","Forecast (GFS)"],
- ["Windfinder – Geelong Racecourse",-38.19,144.34,"https://www.windfinder.com/report/geelong","Observations"],
- ["Seabreeze – Corio / Point Henry",-38.09,144.43,"https://www.seabreeze.com.au/weather/wind-forecast/corio-vic-3214","Observations + forecast"],
- ["WillyWeather – Rippleside",-38.1167,144.3500,"http://wind.willyweather.com.au/vic/barwon/rippleside.html","Forecast"],
- ["WillyWeather – Corio Bay",-38.16,144.40,"https://www.willyweather.com.au/vic/barwon/corio-bay.html","Forecast"],
- ["Windguru – Geelong",-38.15,144.46,"http://www.windguru.cz/int/index.php?sc=520927","Forecast"],
- ["WillyWeather – West Channel Pile",-38.2833,144.7667,"https://wind.willyweather.com.au/vic/mornington-peninsula/west-channel-pile-light.html","Observations"],
- ["BayWinds (Wilson / Grovedale / Fawkner)",-38.05,144.60,"https://www.baywx.com.au","Graphs of BOM + club stations"],
- ["Ports Victoria – waves & wind",-38.07,144.66,"https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/","Port Phillip"]];
+const WEB_SITES=[ // sites with no data feed: arrows are model estimates for the spot; link opens the site
+ ["Windy.app – Corio Bay",-38.14,144.34,"https://windy.app/forecast2/spot/272629/Corio%20Bay","Forecast site (GFS model)"],
+ ["Seabreeze – Corio / Point Henry",-38.09,144.43,"https://www.seabreeze.com.au/weather/wind-forecast/corio-vic-3214","Observations + forecast site"],
+ ["WillyWeather – Rippleside",-38.1167,144.3500,"http://wind.willyweather.com.au/vic/barwon/rippleside.html","Forecast site"],
+ ["Windguru – Geelong",-38.15,144.46,"http://www.windguru.cz/int/index.php?sc=520927","Forecast site"],
+ ["WillyWeather – West Channel Pile",-38.2833,144.7667,"https://wind.willyweather.com.au/vic/mornington-peninsula/west-channel-pile-light.html","Observation site (Port Phillip heads)"],
+ ["Ports Victoria – Corio Bay",-38.07,144.66,"https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/","Waves & wind page"],
+ ["BayWinds – Grovedale",-38.21,144.31,"https://www.baywx.com.au","Graphs of BOM + club stations"]];
 const BEACON={name:"RGYC No. 10 Beacon (Hopetoun #10)",lat:-38.12328,lon:144.40202,
   page:"https://rgyc.com.au/wind/10_beacon.htm",img:"https://rgyc.com.au/wind/10_beacon.jpg"};
 const STALE_MIN=75;
@@ -74,91 +97,149 @@ const STALE_MIN=75;
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const COMPASS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
-const toDeg=c=>{const i=COMPASS.indexOf(String(c||"").toUpperCase());return i<0?null:i*22.5};
 const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 function colour(kn){const W=[255,255,255],B=[30,111,224],R=[224,32,27];
   const c=kn<=14?lerp(W,B,Math.max(0,kn-1)/13):lerp(B,R,Math.min(1,(kn-14)/14));return`rgb(${c})`}
-function arrow(kn,dirFrom,stale,title){
-  const rot=((dirFrom??0)+180)%360, has=dirFrom!=null;
-  const body=has?`<g transform="rotate(${rot} 20 20)"><path d="M20 3 L30 33 L20 26 L10 33 Z" fill="${colour(kn)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`
-    :`<circle cx="20" cy="20" r="9" fill="${colour(kn)}" stroke="#111" stroke-width="1.6"/>`;
-  return L.divIcon({className:"",iconSize:[0,0],html:`<div class="wm${stale?" stale":""}" title="${title||""}"><div class="k">${Math.round(kn)}</div><svg width="40" height="40" viewBox="0 0 40 40">${body}</svg></div>`})}
+const arrowSvg=(kn,dir,size=40)=>{const has=dir!=null;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 40 40">${has?`<g transform="rotate(${(dir+180)%360} 20 20)"><path d="M20 3 L30 33 L20 26 L10 33 Z" fill="${colour(kn)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`
+   :`<circle cx="20" cy="20" r="9" fill="${colour(kn)}" stroke="#111" stroke-width="1.6"/>`}</svg>`};
+const arrow=(kn,dir,stale,title)=>L.divIcon({className:"",iconSize:[0,0],html:`<div class="wm${stale?" stale":""}" title="${title||""}"><div class="k">${Math.round(kn)}</div>${arrowSvg(kn,dir)}</div>`});
 const ageMin=t=>t?(Date.now()-new Date(t).getTime())/60000:Infinity;
 const ago=t=>{const m=Math.round(ageMin(t));return isFinite(m)?(m<1?"just now":m<90?m+" min ago":Math.round(m/60)+" h ago"):"unknown"};
-const fmtDir=d=>d==null?"–":`${Math.round(d)}° ${COMPASS[Math.round(d/22.5)%16]}`;
-function popup(name,kind,kn,gust,dir,t){return`<b>${name}</b><br>${kind}<br><b>${kn.toFixed(1)} kn</b>${gust!=null?` (gust ${gust})`:""} from ${fmtDir(dir)}<br><small>${t?ago(t):""}</small>`}
+const compass=d=>d==null?"–":COMPASS[Math.round(d/22.5)%16];
+const fmtDir=d=>d==null?"–":`${Math.round(d)}° ${compass(d)}`;
+const hhmm=d=>d.toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
+
+/* ---------- stats + charts ---------- */
+function stats(p){
+  if(!p.length)return null;
+  const avg=p.reduce((a,x)=>a+x.kn,0)/p.length;
+  const gust=Math.max(...p.map(x=>x.gust??x.kn));
+  let sx=0,sy=0;for(const x of p)if(x.dir!=null){const r=x.dir*Math.PI/180;sx+=Math.max(x.kn,.1)*Math.sin(r);sy+=Math.max(x.kn,.1)*Math.cos(r)}
+  return{avg,gust,dir:(sx||sy)?(Math.atan2(sx,sy)*180/Math.PI+360)%360:null,n:p.length}}
+function statBoxes(s){return s?`<div class="stats"><div><b>${s.avg.toFixed(1)} kn</b><span>Average</span></div><div><b>${Math.round(s.gust)} kn</b><span>Gust (max)</span></div><div><b>${s.dir==null?"–":Math.round(s.dir)+"° "+compass(s.dir)}</b><span>Direction (from)</span></div></div>`:""}
+function chart(p,t0,t1,tickMs,tickFmt){
+  const W=340,H=140,l=30,r=8,t=8,b=20,iw=W-l-r,ih=H-t-b;
+  const top=Math.max(...p.map(x=>Math.max(x.kn,x.gust??0)),1);
+  const step=top<=8?2:top<=20?5:top<=40?10:20, ymax=Math.ceil(top/step)*step;
+  const X=d=>l+(d-t0)/(t1-t0)*iw, Y=v=>t+ih-(v/ymax)*ih;
+  let g="";
+  for(let v=0;v<=ymax;v+=step)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e8ef"/><text x="${l-4}" y="${Y(v)+3}" font-size="9" fill="#777" text-anchor="end">${v}</text>`;
+  const off=new Date(new Date(t0).toLocaleString("en-US",{timeZone:TZ}))-new Date(new Date(t0).toLocaleString("en-US",{timeZone:"UTC"})); // local-time offset so ticks land on local hours
+  const first=Math.ceil((t0+off)/tickMs)*tickMs-off;
+  for(let x=first;x<=t1;x+=tickMs)g+=`<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${t+ih}" stroke="#eef1f5"/><text x="${X(x)}" y="${H-5}" font-size="9" fill="#777" text-anchor="middle">${tickFmt(new Date(x))}</text>`;
+  const pts=p.map(x=>[X(+x.t),Y(x.kn),Y(x.gust??x.kn)]);
+  const line=i=>pts.map((q,j)=>(j?"L":"M")+q[0].toFixed(1)+" "+q[i].toFixed(1)).join(" ");
+  const area=pts.length>1?`<path d="${line(1)} L${pts[pts.length-1][0].toFixed(1)} ${t+ih} L${pts[0][0].toFixed(1)} ${t+ih}Z" fill="#1e6fe022"/>`:"";
+  const dots=pts.length<=14?pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.6" fill="#1e6fe0"/>`).join(""):"";
+  // direction arrows under the chart (downwind), sampled
+  const n=Math.min(p.length,10),idx=[...new Set(Array.from({length:n},(_,i)=>Math.round(i*(p.length-1)/Math.max(n-1,1))))];
+  const da=idx.map(i=>{const x=p[i];if(x.dir==null)return"";return`<g transform="translate(${X(+x.t).toFixed(1)} 12) rotate(${(x.dir+180)%360}) scale(.5)"><path d="M0 -10 L7 10 L0 5 L-7 10Z" fill="${colour(x.kn)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`}).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}${area}<path d="${line(2)}" fill="none" stroke="#e0201b" stroke-width="1.3" stroke-dasharray="3 2"/><path d="${line(1)}" fill="none" stroke="#1e6fe0" stroke-width="2"/>${dots}</svg>`
+   +`<svg class="chart" viewBox="0 0 ${W} 24" style="margin-top:-2px">${da}</svg>`;
+}
+function section(title,pts,t0,t1,tickMs,tickFmt,res){
+  if(pts.length<2)return`<h4>${title}</h4><p class="note">${pts.length?"Only 1 reading so far":"Not enough readings yet"}${res?` – ${res}`:""}.</p>${statBoxes(stats(pts))}`;
+  return`<h4>${title}</h4>${statBoxes(stats(pts))}${chart(pts,t0,t1,tickMs,tickFmt)}<div class="leg"><span><i></i>Average</span><span><i class="g"></i>Gust</span><span>▲ arrows = direction (point downwind)</span></div>${res?`<p class="note">${res}</p>`:""}`}
+
+/* ---------- detail sheet ---------- */
+const sheet=$("#sheet");
+function openSheet(loc){
+  const now=Date.now(),H24=24*3600e3,H1=3600e3;
+  const s=[...loc.series].filter(x=>+x.t<=now+60e3).sort((a,b)=>a.t-b.t);
+  const day=s.filter(x=>+x.t>=now-H24), hr=(loc.series1?[...loc.series1].sort((a,b)=>a.t-b.t):s).filter(x=>+x.t>=now-H1-5*60e3&&+x.t<=now+60e3);
+  const cur=loc.kn!=null?`<div class="now">${arrowSvg(loc.kn,loc.dir,44)}<div><div class="big" style="color:#0b2545">${loc.kn.toFixed(loc.kn%1?1:0)} kn</div><div class="txt">from ${fmtDir(loc.dir)}${loc.gust!=null?` · gust ${Math.round(loc.gust)} kn`:""}${loc.time?` · ${ago(loc.time)}`:""}</div></div></div>`:"";
+  sheet.innerHTML=`<button class="x" aria-label="Close">✕</button><h3>${loc.name}</h3><div class="sub">${loc.kind}</div>${cur}`
+   +section("Last 24 hours",day,now-H24,now,6*3600e3,d=>hhmm(d),loc.res24)
+   +section("Last hour",hr,now-H1,now,15*60e3,d=>hhmm(d),loc.res1)
+   +(loc.extra?`<div class="links" style="margin-top:12px">${loc.extra}</div>`:"");
+  sheet.classList.add("open");document.body.classList.add("sheet-open");sheet.scrollTop=0;
+  sheet.querySelector(".x").onclick=closeSheet;
+}
+function closeSheet(){sheet.classList.remove("open");document.body.classList.remove("sheet-open")}
 
 /* ---------- map + layers ---------- */
 const map=L.map("map",{zoomControl:true,attributionControl:true}).setView([-38.17,144.5],10);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(map);
+map.on("click",()=>{closeSheet();$("#panel").classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 const layers={
- beacon:{label:"RGYC No. 10 Beacon",note:"Measured · club image + OCR",group:L.layerGroup()},
+ beacon:{label:"RGYC No. 10 Beacon",note:"Measured · club display",group:L.layerGroup()},
  bom:{label:"BOM stations",note:"Measured · updated via GitHub Action",group:L.layerGroup()},
  om:{label:"Open-Meteo model grid",note:"Modelled · live in browser",group:L.layerGroup()},
- web:{label:"Other wind sites (links)",note:"Seabreeze, Windfinder, Windy, Windguru…",group:L.layerGroup()}};
+ web:{label:"Other wind sites",note:"Model estimate at each site + link",group:L.layerGroup()}};
 const saved=JSON.parse(localStorage.getItem("layers")||"{}");
-const info={};
 const panel=$("#panel");
 for(const k in layers){const on=saved[k]!==false;layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
 panel.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;layers[k].on=e.target.checked;
   e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group);
   localStorage.setItem("layers",JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))))});
-$("#layersBtn").onclick=()=>panel.classList.toggle("open");
+$("#layersBtn").onclick=e=>{e.stopPropagation();panel.classList.toggle("open")};
 $("#refresh").onclick=()=>loadAll();
-map.on("click",()=>panel.classList.remove("open"));
 const setInfo=(k,t)=>{$("#i-"+k).textContent=t};
+function addLoc(k,loc,stale,ring){
+  L.marker([loc.lat,loc.lon],{icon:arrow(loc.kn,loc.dir,stale,loc.name),zIndexOffset:ring?900:0}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(layers[k].group)}
+// keep the tapped marker visible above the bottom sheet
+function lift(ll){const p=map.latLngToContainerPoint(ll),h=map.getSize().y,target=h*0.2;if(p.y>h*0.3||p.y<60)map.panBy([0,p.y-target],{animate:true})}
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
 
-/* ---------- web link pins ---------- */
-for(const [n,la,lo,url,desc] of WEB_SITES)
-  L.marker([la,lo],{icon:L.divIcon({className:"",iconSize:[0,0],html:'<div class="pin">🔗</div>'})})
-   .bindPopup(`<b>${n}</b><br>${desc}<br><small>Position approximate · no data feed</small><br><a href="${url}" target="_blank" rel="noopener">Open site ↗</a>`).addTo(layers.web.group);
-setInfo("web",`${WEB_SITES.length} sites · tap a pin to open`);
-
-/* ---------- Open-Meteo (live, CORS ok) ---------- */
+/* ---------- Open-Meteo: model grid + site estimates (live, CORS ok) ---------- */
 async function loadOM(){
-  const g=layers.om.group;
+  const pts=[...OM_GRID.map(p=>({k:"om",name:p[0],lat:p[1],lon:p[2]})),
+             ...WEB_SITES.map(p=>({k:"web",name:p[0],lat:p[1],lon:p[2],url:p[3],desc:p[4]}))];
   try{
-    const u="https://api.open-meteo.com/v1/forecast?latitude="+OM_POINTS.map(p=>p[1]).join(",")+"&longitude="+OM_POINTS.map(p=>p[2]).join(",")
-      +"&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timezone=UTC";
+    const u="https://api.open-meteo.com/v1/forecast?latitude="+pts.map(p=>p.lat).join(",")+"&longitude="+pts.map(p=>p.lon).join(",")
+     +"&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+     +"&minutely_15=wind_speed_10m,wind_direction_10m,wind_gusts_10m&past_days=1&forecast_days=1&past_minutely_15=8&forecast_minutely_15=1"
+     +"&wind_speed_unit=kn&timezone=UTC";
     const r=await fetch(u);if(!r.ok)throw new Error(r.status);let d=await r.json();if(!Array.isArray(d))d=[d];
-    g.clearLayers();let t;
-    d.forEach((o,i)=>{const c=o.current,p=OM_POINTS[i];t=c.time+"Z";
-      L.marker([p[1],p[2]],{icon:arrow(c.wind_speed_10m,c.wind_direction_10m,false,p[0])})
-       .bindPopup(popup(p[0],"Open-Meteo model (not measured)",c.wind_speed_10m,Math.round(c.wind_gusts_10m),c.wind_direction_10m,t)).addTo(g)});
-    setInfo("om",`Modelled · ${d.length} points · ${ago(t)}`);return true;
-  }catch(e){setInfo("om","Failed to load ("+e.message+")");return false}
+    layers.om.group.clearLayers();layers.web.group.clearLayers();let t;
+    d.forEach((o,i)=>{const p=pts[i],c=o.current;t=c.time+"Z";
+      const mk=(blk)=>blk.time.map((tm,j)=>({t:new Date(tm+"Z"),kn:blk.wind_speed_10m[j],gust:blk.wind_gusts_10m[j],dir:blk.wind_direction_10m[j]})).filter(x=>x.kn!=null);
+      const series=mk(o.hourly), series1=mk(o.minutely_15).filter(x=>+x.t>Date.now()-70*60e3);
+      const loc={name:p.name,lat:p.lat,lon:p.lon,kn:c.wind_speed_10m,dir:c.wind_direction_10m,gust:c.wind_gusts_10m,time:t,series,series1,
+        kind:p.k==="om"?"Open-Meteo model (estimate, not measured)":`${p.desc} · model estimate for this spot`,
+        res24:"Model data, hourly averages.",res1:"Model data, interpolated between hourly values.",
+        extra:p.url?`${link(p.url,"Open "+p.name.split(" – ")[0])}<div class="note" style="margin-top:6px">This site has no data feed we can read, so the arrow is the model value for its position.</div>`:""};
+      addLoc(p.k,loc);});
+    setInfo("om",`Modelled · ${OM_GRID.length} points · ${ago(t)}`);setInfo("web",`${WEB_SITES.length} spots · model estimate + site link`);return true;
+  }catch(e){setInfo("om","Failed to load ("+e.message+")");setInfo("web","Failed to load");return false}
 }
 
-/* ---------- BOM via data/bom.json ---------- */
+/* ---------- BOM via data/bom.json (history included) ---------- */
 async function loadBOM(){
   const g=layers.bom.group;
   try{
     const r=await fetch("data/bom.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
     g.clearLayers();let n=0;
     for(const s of d.stations){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN;
-      L.marker([s.lat,s.lon],{icon:arrow(s.kn,s.dir,stale,s.name)})
-       .bindPopup(popup(s.name,"BOM measured · station "+s.id,s.kn,s.gust,s.dir,s.time)+(stale?"<br><b>⚠ data is old</b>":"")).addTo(g)}
+      const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
+      const extra=link(`https://www.bom.gov.au/products/IDV60701/IDV60701.${s.id}.shtml`,"BOM observations")
+        +(s.id==="94857"?link("https://www.windfinder.com/report/geelong","Windfinder (same station)"):"")+(stale?'<div class="note"><b>⚠ data is old</b></div>':"");
+      addLoc("bom",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:`BOM measured · station ${s.id}`,
+        res24:"Half-hourly BOM observations.",res1:"Half-hourly BOM observations (only 2–3 in an hour).",extra},stale);}
     setInfo("bom",`Measured · ${n} stations · ${ago(d.updated)}`);return true;
   }catch(e){setInfo("bom","No data yet (run the GitHub Action)");return false}
 }
 
-/* ---------- RGYC beacon: data/rgyc.json (OCR) + live image ---------- */
-function beaconPopup(extra){
-  return `<b>${BEACON.name}</b><br>${extra}<img src="${BEACON.img}?${Date.now()}" alt="Live beacon display" loading="lazy">`
-   +`<br><a href="${BEACON.page}" target="_blank" rel="noopener">Club page ↗</a>`}
+/* ---------- RGYC beacon: data/rgyc.json + data/rgyc_hist.json + live image ---------- */
 async function loadBeacon(){
   const g=layers.beacon.group;g.clearLayers();
-  let d=null;try{const r=await fetch("data/rgyc.json?"+Date.now());if(r.ok)d=await r.json()}catch(e){}
+  const get=async f=>{try{const r=await fetch(f+"?"+Date.now());return r.ok?await r.json():null}catch(e){return null}};
+  const [d,hist]=await Promise.all([get("data/rgyc.json"),get("data/rgyc_hist.json")]);
+  const series=(hist||[]).map(x=>({t:new Date(x.t),kn:x.kn,gust:x.gust,dir:x.dir}));
+  const extra=`${link(BEACON.page,"Club page")}<img class="live" src="${BEACON.img}?${Date.now()}" alt="Live beacon display">`
+    +`<div class="note">History builds up from the readings our GitHub Action takes (about every 10–20 min), so graphs fill in over the first day. “Gust” is the club display’s 10-minute maximum.</div>`;
   const ok=d&&d.ok&&d.kn!=null&&ageMin(d.time)<=STALE_MIN;
+  const base={name:BEACON.name,lat:BEACON.lat,lon:BEACON.lon,series,extra,res24:"Readings taken by our Action – gaps are normal.",res1:"Readings taken by our Action."};
   if(ok){
-    L.marker([BEACON.lat,BEACON.lon],{icon:arrow(d.kn,d.dir,false,BEACON.name),zIndexOffset:900})
-     .bindPopup(()=>beaconPopup(`Measured (read from club display)<br><b>${d.kn.toFixed(1)} kn</b> from ${fmtDir(d.dir)}<br><small>${ago(d.time)} · see the image below for the live reading</small>`),{minWidth:260}).addTo(g);
+    addLoc("beacon",{...base,kn:d.kn,dir:d.dir,gust:d.gust,time:d.time,kind:`Measured at the beacon · read from the club display${d.source?` (${d.source})`:""}`},false,true);
     setInfo("beacon",`Measured · ${d.kn.toFixed(1)} kn · ${ago(d.time)}`);
-  }else{ // fall back to image-only pin
-    L.marker([BEACON.lat,BEACON.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:'<div class="pin" style="font-size:28px;color:#f5a800;margin:-16px 0 0 -14px">★</div>'}),zIndexOffset:900})
-     .bindPopup(()=>beaconPopup("Live display from the club (image)"),{minWidth:260}).addTo(g);
-    setInfo("beacon",d&&d.ok===false?"OCR unreadable · image only":"Image only (no OCR data yet)");
+  }else{
+    L.marker([BEACON.lat,BEACON.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:'<div class="pin">★</div>'}),zIndexOffset:900})
+     .on("click",e=>{L.DomEvent.stopPropagation(e);openSheet({...base,kind:"Live display from the club (image only – no reading available right now)"});lift([BEACON.lat,BEACON.lon])}).addTo(g);
+    setInfo("beacon","Image only (no recent reading)");
   }
   return true;
 }
@@ -167,7 +248,7 @@ async function loadBeacon(){
 async function loadAll(){
   $("#status").textContent="Updating…";
   await Promise.all([loadOM(),loadBOM(),loadBeacon()]);
-  $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"});
+  $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
 }
 loadAll();setInterval(loadAll,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});
