@@ -67,9 +67,21 @@ okdir(){ echo "$1" | grep -Eq '^[0-9]{1,3}$' && [ "$((10#$1))" -le 360 ]; }
 okint(){ echo "$1" | grep -Eq '^[0-9]{1,2}$'; }
 
 : > /tmp/rgyc_debug.txt
+isjpg(){ [ "$(head -c2 "$1" 2>/dev/null | od -An -tx1 | tr -d " \n")" = ffd8 ]; }
+get_image(){
+  rm -f /tmp/rg.jpg /tmp/rg.h
+  if curl -sf -m 25 -A "$UA" -D /tmp/rg.h -o /tmp/rg.jpg "https://rgyc.com.au/wind/10_beacon.jpg" && isjpg /tmp/rg.jpg; then return 0; fi
+  # The club server blocks GitHub IPs. Fall back to a copy pushed from a local machine (branch beacon-image).
+  local RAW=https://raw.githubusercontent.com/joshua-tas/corio-bay-wind/beacon-image T
+  curl -sf -m 25 -o /tmp/rg.jpg "$RAW/beacon.jpg?$RANDOM" && isjpg /tmp/rg.jpg || return 1
+  T=$(curl -sf -m 15 "$RAW/beacon.txt?$RANDOM") || return 1
+  [ $(( $(date -u +%s) - $(date -u -d "$T" +%s 2>/dev/null || echo 0) )) -lt 2400 ] || { echo "pushed beacon copy is too old ($T)" >&2; return 1; }
+  printf "last-modified: %s\r\n" "$T" > /tmp/rg.h
+}
+
 GOT=0; KN=""; DIR=""; SRC=""; GUST=""; MIN=""; TIME="$NOW"
 for attempt in 1 2 3; do
-  if curl -sf -m 25 -A "$UA" -D /tmp/rg.h -o /tmp/rg.jpg "https://rgyc.com.au/wind/10_beacon.jpg"; then
+  if get_image; then
     LM=$(grep -i '^last-modified:' /tmp/rg.h | cut -d' ' -f2- | tr -d '\r')
     TIME=$(date -u -d "$LM" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "$NOW")
 # 1) dial first: big red 10-min average + wedge angle (the blank/blurry boxes misread digits, e.g. 5.0 -> 9.0)
