@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Corio Wind">
+<meta name="theme-color" content="#0b2545">
+<title>Corio Bay Wind</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;background:#0b2545;overscroll-behavior:none}
+#map{position:absolute;inset:0}
+.bar{position:absolute;z-index:1000;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 6px) 10px 8px;
+  background:linear-gradient(#0b2545ee,#0b254500);color:#fff;display:flex;align-items:center;gap:8px;pointer-events:none}
+.bar b{font-size:16px}.bar span{font-size:12px;opacity:.85;flex:1}
+.btn{pointer-events:auto;border:0;border-radius:8px;background:#ffffffee;padding:7px 10px;font:600 13px inherit;color:#0b2545}
+.panel{position:absolute;z-index:1000;right:10px;top:calc(env(safe-area-inset-top) + 48px);background:#fffffff2;border-radius:10px;
+  padding:8px 10px;box-shadow:0 2px 8px #0005;max-width:260px;display:none}
+.panel.open{display:block}
+.panel label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.panel small{display:block;color:#666;font-size:11px;margin-left:26px;margin-top:-3px}
+.panel input{width:18px;height:18px}
+.legend{position:absolute;z-index:1000;left:10px;bottom:calc(env(safe-area-inset-bottom) + 22px);background:#fffffff2;border-radius:10px;padding:7px 10px;font-size:12px;box-shadow:0 2px 8px #0005}
+.legend .ramp{height:10px;width:170px;border-radius:5px;border:1px solid #888;background:linear-gradient(90deg,#fff 0%,#1e6fe0 50%,#e0201b 100%);margin:3px 0 2px}
+.legend .tk{display:flex;justify-content:space-between;width:170px;color:#444}
+.wm{text-align:center;width:50px;margin:-34px 0 0 -25px;pointer-events:auto}
+.wm .k{font:800 14px -apple-system,system-ui,sans-serif;color:#111;line-height:14px;
+  text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 4px #fff}
+.wm svg{display:block;margin:0 auto;filter:drop-shadow(0 0 1px #000)}
+.wm.stale{opacity:.45}
+.pin{font-size:20px;text-shadow:0 0 3px #fff,0 0 3px #fff;margin:-12px 0 0 -10px}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45}
+.leaflet-popup-content img{width:100%;border-radius:4px;margin-top:6px}
+.leaflet-top.leaflet-left{top:calc(env(safe-area-inset-top) + 44px)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="bar"><b>Corio Bay wind</b><span id="status">Loading…</span>
+  <button class="btn" id="refresh">↻</button><button class="btn" id="layersBtn">Layers</button></div>
+<div class="panel" id="panel"></div>
+<div class="legend"><b>Knots</b> · arrow points downwind
+  <div class="ramp"></div><div class="tk"><span>0</span><span>14</span><span>28+</span></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+/* ---------- config ---------- */
+const OM_POINTS=[ // Open-Meteo model grid (modelled, not measured)
+ ["Geelong / Corio",-38.12,144.38],["Mid Corio Bay",-38.20,144.48],["Point Wilson",-38.10,144.52],
+ ["Clifton Springs",-38.17,144.62],["Portarlington",-38.25,144.68],["Bay centre-east",-38.15,144.72],
+ ["Indented Head",-38.28,144.52],["Barwon Heads",-38.30,144.35]];
+const WEB_SITES=[ // no API: link-out pins (approximate positions)
+ ["Windy.app – Corio Bay",-38.14,144.34,"https://windy.app/forecast2/spot/272629/Corio%20Bay","Forecast (GFS)"],
+ ["Windfinder – Geelong Racecourse",-38.19,144.34,"https://www.windfinder.com/report/geelong","Observations"],
+ ["Seabreeze – Corio / Point Henry",-38.09,144.43,"https://www.seabreeze.com.au/weather/wind-forecast/corio-vic-3214","Observations + forecast"],
+ ["WillyWeather – Rippleside",-38.1167,144.3500,"http://wind.willyweather.com.au/vic/barwon/rippleside.html","Forecast"],
+ ["WillyWeather – Corio Bay",-38.16,144.40,"https://www.willyweather.com.au/vic/barwon/corio-bay.html","Forecast"],
+ ["Windguru – Geelong",-38.15,144.46,"http://www.windguru.cz/int/index.php?sc=520927","Forecast"],
+ ["WillyWeather – West Channel Pile",-38.2833,144.7667,"https://wind.willyweather.com.au/vic/mornington-peninsula/west-channel-pile-light.html","Observations"],
+ ["BayWinds (Wilson / Grovedale / Fawkner)",-38.05,144.60,"https://www.baywx.com.au","Graphs of BOM + club stations"],
+ ["Ports Victoria – waves & wind",-38.07,144.66,"https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/","Port Phillip"]];
+const BEACON={name:"RGYC No. 10 Beacon (Hopetoun #10)",lat:-38.12328,lon:144.40202,
+  page:"https://rgyc.com.au/wind/10_beacon.htm",img:"https://rgyc.com.au/wind/10_beacon.jpg"};
+const STALE_MIN=75;
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const COMPASS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const toDeg=c=>{const i=COMPASS.indexOf(String(c||"").toUpperCase());return i<0?null:i*22.5};
+const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function colour(kn){const W=[255,255,255],B=[30,111,224],R=[224,32,27];
+  const c=kn<=14?lerp(W,B,Math.max(0,kn-1)/13):lerp(B,R,Math.min(1,(kn-14)/14));return`rgb(${c})`}
+function arrow(kn,dirFrom,stale,title){
+  const rot=((dirFrom??0)+180)%360, has=dirFrom!=null;
+  const body=has?`<g transform="rotate(${rot} 20 20)"><path d="M20 3 L30 33 L20 26 L10 33 Z" fill="${colour(kn)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`
+    :`<circle cx="20" cy="20" r="9" fill="${colour(kn)}" stroke="#111" stroke-width="1.6"/>`;
+  return L.divIcon({className:"",iconSize:[0,0],html:`<div class="wm${stale?" stale":""}" title="${title||""}"><div class="k">${Math.round(kn)}</div><svg width="40" height="40" viewBox="0 0 40 40">${body}</svg></div>`})}
+const ageMin=t=>t?(Date.now()-new Date(t).getTime())/60000:Infinity;
+const ago=t=>{const m=Math.round(ageMin(t));return isFinite(m)?(m<1?"just now":m<90?m+" min ago":Math.round(m/60)+" h ago"):"unknown"};
+const fmtDir=d=>d==null?"–":`${Math.round(d)}° ${COMPASS[Math.round(d/22.5)%16]}`;
+function popup(name,kind,kn,gust,dir,t){return`<b>${name}</b><br>${kind}<br><b>${kn.toFixed(1)} kn</b>${gust!=null?` (gust ${gust})`:""} from ${fmtDir(dir)}<br><small>${t?ago(t):""}</small>`}
+
+/* ---------- map + layers ---------- */
+const map=L.map("map",{zoomControl:true,attributionControl:true}).setView([-38.17,144.5],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(map);
+const layers={
+ beacon:{label:"RGYC No. 10 Beacon",note:"Measured · club image + OCR",group:L.layerGroup()},
+ bom:{label:"BOM stations",note:"Measured · updated via GitHub Action",group:L.layerGroup()},
+ om:{label:"Open-Meteo model grid",note:"Modelled · live in browser",group:L.layerGroup()},
+ web:{label:"Other wind sites (links)",note:"Seabreeze, Windfinder, Windy, Windguru…",group:L.layerGroup()}};
+const saved=JSON.parse(localStorage.getItem("layers")||"{}");
+const info={};
+const panel=$("#panel");
+for(const k in layers){const on=saved[k]!==false;layers[k].on=on;if(on)layers[k].group.addTo(map);
+  panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
+panel.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;layers[k].on=e.target.checked;
+  e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group);
+  localStorage.setItem("layers",JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))))});
+$("#layersBtn").onclick=()=>panel.classList.toggle("open");
+$("#refresh").onclick=()=>loadAll();
+map.on("click",()=>panel.classList.remove("open"));
+const setInfo=(k,t)=>{$("#i-"+k).textContent=t};
+
+/* ---------- web link pins ---------- */
+for(const [n,la,lo,url,desc] of WEB_SITES)
+  L.marker([la,lo],{icon:L.divIcon({className:"",iconSize:[0,0],html:'<div class="pin">🔗</div>'})})
+   .bindPopup(`<b>${n}</b><br>${desc}<br><small>Position approximate · no data feed</small><br><a href="${url}" target="_blank" rel="noopener">Open site ↗</a>`).addTo(layers.web.group);
+setInfo("web",`${WEB_SITES.length} sites · tap a pin to open`);
+
+/* ---------- Open-Meteo (live, CORS ok) ---------- */
+async function loadOM(){
+  const g=layers.om.group;
+  try{
+    const u="https://api.open-meteo.com/v1/forecast?latitude="+OM_POINTS.map(p=>p[1]).join(",")+"&longitude="+OM_POINTS.map(p=>p[2]).join(",")
+      +"&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timezone=UTC";
+    const r=await fetch(u);if(!r.ok)throw new Error(r.status);let d=await r.json();if(!Array.isArray(d))d=[d];
+    g.clearLayers();let t;
+    d.forEach((o,i)=>{const c=o.current,p=OM_POINTS[i];t=c.time+"Z";
+      L.marker([p[1],p[2]],{icon:arrow(c.wind_speed_10m,c.wind_direction_10m,false,p[0])})
+       .bindPopup(popup(p[0],"Open-Meteo model (not measured)",c.wind_speed_10m,Math.round(c.wind_gusts_10m),c.wind_direction_10m,t)).addTo(g)});
+    setInfo("om",`Modelled · ${d.length} points · ${ago(t)}`);return true;
+  }catch(e){setInfo("om","Failed to load ("+e.message+")");return false}
+}
+
+/* ---------- BOM via data/bom.json ---------- */
+async function loadBOM(){
+  const g=layers.bom.group;
+  try{
+    const r=await fetch("data/bom.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
+    g.clearLayers();let n=0;
+    for(const s of d.stations){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN;
+      L.marker([s.lat,s.lon],{icon:arrow(s.kn,s.dir,stale,s.name)})
+       .bindPopup(popup(s.name,"BOM measured · station "+s.id,s.kn,s.gust,s.dir,s.time)+(stale?"<br><b>⚠ data is old</b>":"")).addTo(g)}
+    setInfo("bom",`Measured · ${n} stations · ${ago(d.updated)}`);return true;
+  }catch(e){setInfo("bom","No data yet (run the GitHub Action)");return false}
+}
+
+/* ---------- RGYC beacon: data/rgyc.json (OCR) + live image ---------- */
+function beaconPopup(extra){
+  return `<b>${BEACON.name}</b><br>${extra}<img src="${BEACON.img}?${Date.now()}" alt="Live beacon display" loading="lazy">`
+   +`<br><a href="${BEACON.page}" target="_blank" rel="noopener">Club page ↗</a>`}
+async function loadBeacon(){
+  const g=layers.beacon.group;g.clearLayers();
+  let d=null;try{const r=await fetch("data/rgyc.json?"+Date.now());if(r.ok)d=await r.json()}catch(e){}
+  const ok=d&&d.ok&&d.kn!=null&&ageMin(d.time)<=STALE_MIN;
+  if(ok){
+    L.marker([BEACON.lat,BEACON.lon],{icon:arrow(d.kn,d.dir,false,BEACON.name),zIndexOffset:900})
+     .bindPopup(()=>beaconPopup(`Measured (read from club display)<br><b>${d.kn.toFixed(1)} kn</b> from ${fmtDir(d.dir)}<br><small>${ago(d.time)} · see the image below for the live reading</small>`),{minWidth:260}).addTo(g);
+    setInfo("beacon",`Measured · ${d.kn.toFixed(1)} kn · ${ago(d.time)}`);
+  }else{ // fall back to image-only pin
+    L.marker([BEACON.lat,BEACON.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:'<div class="pin" style="font-size:28px;color:#f5a800;margin:-16px 0 0 -14px">★</div>'}),zIndexOffset:900})
+     .bindPopup(()=>beaconPopup("Live display from the club (image)"),{minWidth:260}).addTo(g);
+    setInfo("beacon",d&&d.ok===false?"OCR unreadable · image only":"Image only (no OCR data yet)");
+  }
+  return true;
+}
+
+/* ---------- orchestration ---------- */
+async function loadAll(){
+  $("#status").textContent="Updating…";
+  await Promise.all([loadOM(),loadBOM(),loadBeacon()]);
+  $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"});
+}
+loadAll();setInterval(loadAll,5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});
+</script>
+</body>
+</html>
