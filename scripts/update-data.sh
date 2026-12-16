@@ -53,7 +53,6 @@ box(){ # x y w h whitelist
 ocr_psm(){ tesseract "$1" - --psm "$3" -c tessedit_char_whitelist="$2" 2>/dev/null | tr -d " \n"; }
 redtext(){ # x y w h whitelist  (red digits on black); tries several segmentation modes (single digits fail on psm 7)
   $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -channel R -separate -negate -resize 500% -threshold 60% -trim +repage -bordercolor white -border 30 /tmp/c.png
-  mkdir -p /tmp/dbg; cp /tmp/c.png "/tmp/dbg/crop_$1_$2.png"
   local r p; for p in 7 8 10 13; do r=$(ocr_psm /tmp/c.png "$5" $p); [ -n "$r" ] && { echo "$r"; return; }; done; }
 wedge(){ # compass degrees of the red wedge on the dial ring (dial centre ~ 206,253); reads an ASCII PGM so parsing is format-proof
   $IM /tmp/rg.jpg -crop 320x320+46+93 +repage -fx 'r>0.78&&g<0.3&&b<0.3?1:0' -colorspace Gray -depth 8 -compress none pgm:- 2>/dev/null | awk -v cx=160 -v cy=160 '
@@ -71,13 +70,14 @@ for attempt in 1 2 3; do
   if curl -sf -m 25 -A "$UA" -D /tmp/rg.h -o /tmp/rg.jpg "https://rgyc.com.au/wind/10_beacon.jpg"; then
     LM=$(grep -i '^last-modified:' /tmp/rg.h | cut -d' ' -f2- | tr -d '\r')
     TIME=$(date -u -d "$LM" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "$NOW")
-    KN=$(box 612 151 68 25 0123456789.); DIR=$(box 612 180 52 25 0123456789)
-    DBG="attempt $attempt $NOW boxes kn=[$KN] dir=[$DIR]"
-    if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=boxes; else
-      KN=$(redtext 142 190 130 60 0123456789.); DIR=$(wedge)
-      DBG="$DBG dial kn=[$KN] wedge=[$DIR]"
-      if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=dial; fi
-    fi
+# 1) dial first: big red 10-min average + wedge angle (the blank/blurry boxes misread digits, e.g. 5.0 -> 9.0)
+KN=$(redtext 142 190 130 60 0123456789.); DIR=$(wedge)
+DBG="attempt $attempt $NOW dial kn=[$KN] wedge=[$DIR]"
+if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=dial; else
+  KN=$(box 612 151 68 25 0123456789.); DIR=$(box 612 180 52 25 0123456789)
+  DBG="$DBG boxes kn=[$KN] dir=[$DIR]"
+  if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=boxes; fi
+fi
     if [ "$GOT" = 1 ]; then
       GUST=$(redtext 25 62 95 42 0123456789); MIN=$(redtext 315 62 75 42 0123456789)
       DBG="$DBG gust=[$GUST] min=[$MIN]"; echo "$DBG" >> /tmp/rgyc_debug.txt
@@ -106,6 +106,5 @@ else
   jq -n --arg t "$NOW" '{ok:false,reason:"unreadable",time:$t}' > data/rgyc.json
 fi
 cp /tmp/rgyc_debug.txt data/rgyc_debug.txt
-mkdir -p /tmp/dbg; cp /tmp/rg.jpg /tmp/dbg/full.jpg 2>/dev/null; rm -rf data/dbg; cp -r /tmp/dbg data/dbg
 cat data/rgyc.json
 echo "history points: $(jq length data/rgyc_hist.json)"
