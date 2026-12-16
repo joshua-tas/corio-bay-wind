@@ -166,13 +166,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 const layers={
  beacon:{label:"RGYC No. 10 Beacon",note:"Measured · club display",group:L.layerGroup()},
  bom:{label:"BOM stations",note:"Measured · updated via GitHub Action",group:L.layerGroup()},
+ wu:{label:"Weather Underground stations",note:"Measured · needs an API key (see below)",group:L.layerGroup()},
  om:{label:"Open-Meteo model grid",note:"Modelled · live in browser",group:L.layerGroup()},
  web:{label:"Other wind sites",note:"Model estimate at each site + link",group:L.layerGroup()}};
 const saved=JSON.parse(localStorage.getItem("layers")||"{}");
 const panel=$("#panel");
 for(const k in layers){const on=saved[k]!==false;layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
-panel.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;layers[k].on=e.target.checked;
+panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily wind logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
+panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;layers[k].on=e.target.checked;
   e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group);
   localStorage.setItem("layers",JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))))});
 $("#layersBtn").onclick=e=>{e.stopPropagation();panel.classList.toggle("open")};
@@ -223,6 +225,26 @@ async function loadBOM(){
   }catch(e){setInfo("bom","No data yet (run the GitHub Action)");return false}
 }
 
+/* ---------- Weather Underground PWS via data/wu.json (written by the Action when a WU_API_KEY secret exists) ---------- */
+async function loadWU(){
+  const g=layers.wu.group;
+  try{
+    const r=await fetch("data/wu.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
+    g.clearLayers();let n=0;
+    for(const s of d.stations||[]){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN;
+      const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
+      addLoc("wu",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:`Weather Underground personal station · ${s.id}`,
+        res24:"Readings taken by our Action – gaps are normal.",res1:"Readings taken by our Action.",
+        extra:link(`https://www.wunderground.com/dashboard/pws/${s.id}`,"Station page")},stale);}
+    setInfo("wu",n?`Measured · ${n} station${n>1?"s":""} · ${ago(d.updated)}`:"No stations returned");return true;
+  }catch(e){setInfo("wu","Not active – needs a Weather Underground API key");return false}
+}
+/* ---------- daily log list ---------- */
+async function loadLogs(){
+  try{const r=await fetch("data/log/index.json?"+Date.now());const days=(await r.json()).reverse();
+    $("#logDay").innerHTML=days.map(d=>`<option>${d}</option>`).join("");$("#logLink").href="data/log/"+days[0]+".csv"}
+  catch(e){$("#logDay").innerHTML="<option>no logs yet</option>"}}
+
 /* ---------- RGYC beacon: data/rgyc.json + data/rgyc_hist.json + live image ---------- */
 async function loadBeacon(){
   const g=layers.beacon.group;g.clearLayers();
@@ -247,7 +269,7 @@ async function loadBeacon(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  await Promise.all([loadOM(),loadBOM(),loadBeacon()]);
+  await Promise.all([loadOM(),loadBOM(),loadBeacon(),loadWU(),loadLogs()]);
   $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
 }
 loadAll();setInterval(loadAll,5*60*1000);
