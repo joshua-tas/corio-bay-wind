@@ -63,22 +63,27 @@ okkn(){ echo "$1" | grep -Eq '^[0-9]{1,2}\.[0-9]$'; }
 okdir(){ echo "$1" | grep -Eq '^[0-9]{1,3}$' && [ "$((10#$1))" -le 360 ]; }
 okint(){ echo "$1" | grep -Eq '^[0-9]{1,2}$'; }
 
+: > /tmp/rgyc_debug.txt
 GOT=0; KN=""; DIR=""; SRC=""; GUST=""; MIN=""; TIME="$NOW"
 for attempt in 1 2 3; do
   if curl -sf -m 25 -A "$UA" -D /tmp/rg.h -o /tmp/rg.jpg "https://rgyc.com.au/wind/10_beacon.jpg"; then
     LM=$(grep -i '^last-modified:' /tmp/rg.h | cut -d' ' -f2- | tr -d '\r')
     TIME=$(date -u -d "$LM" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "$NOW")
     KN=$(box 612 151 68 25 0123456789.); DIR=$(box 612 180 52 25 0123456789)
+    DBG="attempt $attempt $NOW boxes kn=[$KN] dir=[$DIR]"
     if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=boxes; else
       KN=$(redtext 142 190 130 60 0123456789.); DIR=$(wedge)
+      DBG="$DBG dial kn=[$KN] wedge=[$DIR]"
       if okkn "$KN" && okdir "$DIR"; then GOT=1; SRC=dial; fi
     fi
     if [ "$GOT" = 1 ]; then
       GUST=$(redtext 25 62 95 42 0123456789); MIN=$(redtext 315 62 75 42 0123456789)
+      DBG="$DBG gust=[$GUST] min=[$MIN]"; echo "$DBG" >> /tmp/rgyc_debug.txt
       okint "$GUST" || GUST=""; okint "$MIN" || MIN=""
       break
     fi
   fi
+  echo "${DBG:-attempt $attempt: image download failed}" >> /tmp/rgyc_debug.txt
   echo "beacon attempt $attempt unreadable (kn='$KN' dir='$DIR')" >&2
   sleep 10
 done
@@ -98,5 +103,6 @@ elif [ -s data/rgyc.json ] && jq -e '.ok==true' data/rgyc.json >/dev/null 2>&1; 
 else
   jq -n --arg t "$NOW" '{ok:false,reason:"unreadable",time:$t}' > data/rgyc.json
 fi
+cp /tmp/rgyc_debug.txt data/rgyc_debug.txt
 cat data/rgyc.json
 echo "history points: $(jq length data/rgyc_hist.json)"
