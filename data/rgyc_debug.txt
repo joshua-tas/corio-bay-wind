@@ -1,12 +1,12 @@
-attempt 1 2026-12-16T06:16:06Z dial kn=[] wedge=[] boxes kn=[] dir=[]
+attempt 1 2026-12-16T06:21:23Z dial kn=[] wedge=[] boxes kn=[] dir=[]
 /tmp/rg.jpg: HTML document, ASCII text, with no line terminators
 Version: ImageMagick 7.1.2-18 Q16 x86_64 23822 https://imagemagick.org
 tesseract 5.5.0
-attempt 2 2026-12-16T06:16:06Z dial kn=[] wedge=[] boxes kn=[] dir=[]
+attempt 2 2026-12-16T06:21:23Z dial kn=[] wedge=[] boxes kn=[] dir=[]
 /tmp/rg.jpg: HTML document, ASCII text, with no line terminators
 Version: ImageMagick 7.1.2-18 Q16 x86_64 23822 https://imagemagick.org
 tesseract 5.5.0
-attempt 3 2026-12-16T06:16:06Z dial kn=[] wedge=[] boxes kn=[] dir=[]
+attempt 3 2026-12-16T06:21:23Z dial kn=[] wedge=[] boxes kn=[] dir=[]
 /tmp/rg.jpg: HTML document, ASCII text, with no line terminators
 Version: ImageMagick 7.1.2-18 Q16 x86_64 23822 https://imagemagick.org
 tesseract 5.5.0
