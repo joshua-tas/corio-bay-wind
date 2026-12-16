@@ -1,35 +1,48 @@
 name: Update wind data
 
+# GitHub's own cron is unreliable on small repos (it can skip an hour or more), so each run
+# keeps going for ~55 minutes, sampling every ~5 minutes, then starts the next run itself.
+# The cron line is only a safety net to restart the chain if it ever breaks.
 on:
   schedule:
-    - cron: "*/10 * * * *"   # GitHub may run this late; ~10-20 min is typical
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-wind
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - name: Install OCR tools
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr imagemagick jq
-      - name: Fetch BOM + RGYC beacon data
-        run: bash scripts/update-data.sh
-      - name: Fetch Weather Underground stations (needs WU_API_KEY secret)
+      - name: Sample every ~5 minutes
         env:
           WU_API_KEY: ${{ secrets.WU_API_KEY }}
-        run: bash scripts/fetch-wu.sh
-      - name: Write daily wind logs
-        run: bash scripts/log-data.sh
-      - name: Commit if changed
         run: |
           git config user.name "wind-bot"
           git config user.email "wind-bot@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || (git commit -m "Update wind data" && git push)
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            bash scripts/update-data.sh || true
+            bash scripts/fetch-wu.sh || true
+            bash scripts/log-data.sh || true
+            git add data
+            if ! git diff --cached --quiet; then
+              git commit -m "Update wind data"
+              git pull --rebase --autostash -q || true
+              git push -q || { git pull --rebase -q && git push -q; } || true
+            fi
+            [ "$i" -lt 10 ] && sleep 280
+          done
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-wind.yml --repo "$GITHUB_REPOSITORY"
