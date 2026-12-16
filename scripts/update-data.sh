@@ -86,6 +86,7 @@ fi
     fi
   fi
   echo "${DBG:-attempt $attempt: image download failed}" >> /tmp/rgyc_debug.txt
+  cp /tmp/rg.jpg data/rgyc_fail.jpg 2>/dev/null; { file /tmp/rg.jpg; $IM -version | head -1; tesseract --version 2>&1 | head -1; } >> /tmp/rgyc_debug.txt 2>&1
   echo "beacon attempt $attempt unreadable (kn='$KN' dir='$DIR')" >&2
   sleep 10
 done
