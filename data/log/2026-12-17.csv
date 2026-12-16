@@ -131,3 +131,6 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T15:12:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,4.3,5.2,38
 2026-12-16T15:12:00Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,4.3,5,31
 2026-12-16T15:15:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,3.9,5.1,36
+2026-12-16T15:18:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,3.6,4.3,38
+2026-12-16T15:21:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,3.7,4.6,40
+2026-12-16T15:26:00Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,3.0,4,22
