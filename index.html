@@ -252,7 +252,7 @@ async function loadBeacon(){
   const [d,hist]=await Promise.all([get("data/rgyc.json"),get("data/rgyc_hist.json")]);
   const series=(hist||[]).map(x=>({t:new Date(x.t),kn:x.kn,gust:x.gust,dir:x.dir}));
   const extra=`${link(BEACON.page,"Club page")}<img class="live" src="${BEACON.img}?${Date.now()}" alt="Live beacon display">`
-    +`<div class="note">History builds up from the readings our GitHub Action takes (about every 10–20 min), so graphs fill in over the first day. “Gust” is the club display’s 10-minute maximum.</div>`;
+    +`<div class="note">Our GitHub Action tries to read this display about every 15 min, but the club’s website sometimes blocks it – when that happens you see the live image above and the last good reading is used until it goes stale. “Gust” is the club display’s 10-minute maximum.</div>`;
   const ok=d&&d.ok&&d.kn!=null&&ageMin(d.time)<=STALE_MIN;
   const base={name:BEACON.name,lat:BEACON.lat,lon:BEACON.lon,series,extra,res24:"Readings taken by our Action – gaps are normal.",res1:"Readings taken by our Action."};
   if(ok){
