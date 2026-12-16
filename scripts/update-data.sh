@@ -47,3 +47,8 @@ else
   jq -n --arg kn "$KN" --arg dir "$DIR" --arg t "$TIME" '{ok:false,reason:"unreadable",raw_kn:$kn,raw_dir:$dir,time:$t}' > data/rgyc.json
 fi
 cat data/rgyc.json
+
+# ---- temporary debug output (remove once OCR works) ----
+{ echo "IM=$IM"; $IM -version | head -1; tesseract --version 2>&1 | head -2; file /tmp/rg.jpg; ls -l /tmp/rg.jpg /tmp/c.png;
+  echo "--- tess on last crop (dir):"; tesseract /tmp/c.png - --psm 7 -c tessedit_char_whitelist=0123456789 2>&1; } > data/debug.txt 2>&1
+cp /tmp/rg.jpg data/debug.jpg; cp /tmp/c.png data/debug_crop.png
