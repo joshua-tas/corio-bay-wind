@@ -38,6 +38,8 @@ done <<< "$STATIONS"
 jq -c --arg now "$NOW" '{updated:$now,stations:.}' /tmp/bom_stations.json > data/bom.json
 echo "bom.json: $(jq '.stations|length' data/bom.json) stations"
 
+[ "${SKIP_BEACON:-}" = 1 ] && { echo "beacon skipped this round"; exit 0; }
+
 # ---------------- RGYC beacon: read the club's 798x584 display screenshot ----------------
 # The "Wind Speed"/"Head (True)" boxes are often blank, so there are two readers:
 #  1) the boxes (speed + true heading, exact) when they are filled;
@@ -86,7 +88,6 @@ fi
     fi
   fi
   echo "${DBG:-attempt $attempt: image download failed}" >> /tmp/rgyc_debug.txt
-  cp /tmp/rg.jpg data/rgyc_fail.jpg 2>/dev/null; { file /tmp/rg.jpg; $IM -version | head -1; tesseract --version 2>&1 | head -1; } >> /tmp/rgyc_debug.txt 2>&1
   echo "beacon attempt $attempt unreadable (kn='$KN' dir='$DIR')" >&2
   sleep 10
 done
