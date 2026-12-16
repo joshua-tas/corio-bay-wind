@@ -41,7 +41,7 @@ jobs:
               git pull --rebase --autostash -q || true
               git push -q || { git pull --rebase -q && git push -q; } || true
             fi
-            [ "$i" -lt 10 ] && sleep 280
+            if [ "$i" -lt 10 ]; then sleep 280; fi
           done
       - name: Start the next run
         env:
