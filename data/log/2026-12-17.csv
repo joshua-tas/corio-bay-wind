@@ -205,3 +205,25 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T16:51:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,4.7,5.8,58
 2026-12-16T16:54:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,4.5,5.7,62
 2026-12-16T16:54:01Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,3.6,5,60
+2026-12-16T16:57:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,4.7,5.8,54
+2026-12-16T17:00:00Z,bom,94846,Aireys Inlet,-38.458,144.100,5,8,315
+2026-12-16T17:00:00Z,bom,94847,Point Wilson,-38.102,144.543,3,5,22.5
+2026-12-16T17:00:00Z,bom,94853,South Channel Island,-38.309,144.813,8,9,45
+2026-12-16T17:00:00Z,bom,94854,Avalon,-38.039,144.475,0,0,
+2026-12-16T17:00:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,2,3,157.5
+2026-12-16T17:00:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,9,12,22.5
+2026-12-16T17:00:00Z,openmeteo,om0,Geelong / Corio,-38.13708,144.33961,1.0,1.9,96
+2026-12-16T17:00:00Z,openmeteo,om1,Mid Corio Bay,-38.207382,144.53441,1.9,2.9,93
+2026-12-16T17:00:00Z,openmeteo,om10,WillyWeather - Rippleside,-38.13708,144.33961,1.0,1.9,96
+2026-12-16T17:00:00Z,openmeteo,om11,Windguru - Geelong,-38.207382,144.41295,0.9,1.9,103
+2026-12-16T17:00:00Z,openmeteo,om12,WillyWeather - West Channel Pile,-38.207382,144.65587,1.5,2.9,98
+2026-12-16T17:00:00Z,openmeteo,om13,Ports Victoria - Corio Bay,-37.996487,144.55644,0.7,1.0,27
+2026-12-16T17:00:00Z,openmeteo,om14,BayWinds - Grovedale,-38.207382,144.29149,0.4,1.2,104
+2026-12-16T17:00:00Z,openmeteo,om2,Point Wilson (model),-37.996487,144.55644,0.7,1.0,27
+2026-12-16T17:00:00Z,openmeteo,om3,Clifton Springs,-38.207382,144.65587,1.5,2.9,98
+2026-12-16T17:00:00Z,openmeteo,om4,Portarlington,-38.207382,144.65587,1.5,2.9,98
+2026-12-16T17:00:00Z,openmeteo,om5,Bay centre-east,-38.207382,144.65587,1.5,2.9,98
+2026-12-16T17:00:00Z,openmeteo,om6,Indented Head,-38.27768,144.4865,1.6,2.1,97
+2026-12-16T17:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,0.9,1.6,103
+2026-12-16T17:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,1.0,1.9,96
+2026-12-16T17:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,1.8,3.3,72
