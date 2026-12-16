@@ -55,10 +55,11 @@ redtext(){ # x y w h whitelist  (red digits on black); tries several segmentatio
   $IM /tmp/rg.jpg -crop "$3x$4+$1+$2" +repage -channel R -separate -negate -resize 500% -threshold 60% -trim +repage -bordercolor white -border 30 /tmp/c.png
   mkdir -p /tmp/dbg; cp /tmp/c.png "/tmp/dbg/crop_$1_$2.png"
   local r p; for p in 7 8 10 13; do r=$(ocr_psm /tmp/c.png "$5" $p); [ -n "$r" ] && { echo "$r"; return; }; done; }
-wedge(){ # compass degrees of the red wedge on the dial ring (dial centre ~ 206,253)
-  $IM /tmp/rg.jpg -crop 320x320+46+93 +repage -fx 'r>0.78&&g<0.3&&b<0.3?1:0' -colorspace Gray -depth 8 txt:- | awk -v cx=160 -v cy=160 '
-    NR>1 { split($1,a,","); x=a[1]; y=a[2]+0; v=($0 ~ /#FFFFFF/)?255:0;
-      if (v+0>128) { dx=x-cx; dy=y-cy; r=sqrt(dx*dx+dy*dy); if (r>100 && r<142) { sx+=dx; sy+=dy; n++ } } }
+wedge(){ # compass degrees of the red wedge on the dial ring (dial centre ~ 206,253); reads an ASCII PGM so parsing is format-proof
+  $IM /tmp/rg.jpg -crop 320x320+46+93 +repage -fx 'r>0.78&&g<0.3&&b<0.3?1:0' -colorspace Gray -depth 8 -compress none pgm:- 2>/dev/null | awk -v cx=160 -v cy=160 '
+    /^#/ {next}
+    { for (i=1;i<=NF;i++) { t++; if (t<=4) continue; p=t-5; x=p%320; y=int(p/320);
+        if ($i+0>128) { dx=x-cx; dy=y-cy; r=sqrt(dx*dx+dy*dy); if (r>100 && r<142) { sx+=dx; sy+=dy; n++ } } } }
     END { if (n>20) { a=atan2(sx,-sy)*180/3.14159265; if (a<0) a+=360; printf "%d", a+0.5 } }'; }
 okkn(){ echo "$1" | grep -Eq '^[0-9]{1,2}\.[0-9]$'; }
 okdir(){ echo "$1" | grep -Eq '^[0-9]{1,3}$' && [ "$((10#$1))" -le 360 ]; }
