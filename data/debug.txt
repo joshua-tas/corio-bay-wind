@@ -1,8 +1,0 @@
-IM=/usr/bin/magick
-Version: ImageMagick 7.1.2-18 Q16 x86_64 23822 https://imagemagick.org
-tesseract 5.5.0
- leptonica-1.86.0
-/tmp/rg.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, baseline, precision 8, 798x584, components 3
--rw-r--r-- 1 runner runner    320 Dec 16 03:13 /tmp/c.png
--rw-r--r-- 1 runner runner 188335 Dec 16 03:13 /tmp/rg.jpg
---- tess on last crop (dir):
