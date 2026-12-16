@@ -2,7 +2,7 @@ name: Update wind data
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/10 * * * *"   # GitHub may run this late; ~10-20 min is typical
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr imagemagick jq
       - name: Fetch BOM + RGYC beacon data
         run: bash scripts/update-data.sh
+      - name: Fetch Weather Underground stations (needs WU_API_KEY secret)
+        env:
+          WU_API_KEY: ${{ secrets.WU_API_KEY }}
+        run: bash scripts/fetch-wu.sh
+      - name: Write daily wind logs
+        run: bash scripts/log-data.sh
       - name: Commit if changed
         run: |
           git config user.name "wind-bot"
