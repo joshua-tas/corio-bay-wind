@@ -1,0 +1,3 @@
+# Weather Underground stations to show on the map: ID|Name|lat|lon
+# Find IDs by clicking a station on https://www.wunderground.com/wundermap (the ID is in the page title/URL).
+IGEELO167|Geelong Weather Station|-38.153|144.357
