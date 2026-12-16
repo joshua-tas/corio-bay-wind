@@ -1,0 +1,3 @@
+attempt 1 2026-12-16T04:13:52Z boxes kn=[] dir=[] dial kn=[] wedge=[]
+attempt 2 2026-12-16T04:13:52Z boxes kn=[] dir=[] dial kn=[] wedge=[]
+attempt 3 2026-12-16T04:13:52Z boxes kn=[] dir=[] dial kn=[] wedge=[]
