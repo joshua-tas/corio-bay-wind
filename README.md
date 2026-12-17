@@ -45,3 +45,4 @@ bash scripts/update-data.sh && bash scripts/fetch-pv.sh && bash scripts/log-data
 
 - [Derwent / Hobart wind](https://joshua-tas.github.io/derwent-wind/) – Tasmania
 - [Port Dalrymple wind](https://joshua-tas.github.io/port-dalrymple-wind/) – Tamar River, Tasmania
+- [Port Phillip wind](https://joshua-tas.github.io/port-phillip-wind/) – Port Phillip Bay, Victoria
