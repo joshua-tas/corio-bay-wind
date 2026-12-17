@@ -841,3 +841,5 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T04:40:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,18,29,180
 2026-12-17T04:42:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,28.2,34.5,184
 2026-12-17T04:43:58Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,25.6,30,176
+2026-12-17T04:48:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,25.1,30.3,180
+2026-12-17T04:50:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,19,25,180
