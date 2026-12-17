@@ -844,5 +844,28 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T04:45:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,26.1,33,183
 2026-12-17T04:48:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,25.1,30.3,180
 2026-12-17T04:50:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,19,25,180
+2026-12-17T04:51:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,27.1,34.9,179
 2026-12-17T04:54:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,27.2,34.9,177
+2026-12-17T04:57:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,28.1,35.9,179
 2026-12-17T04:58:58Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,25.8,31,178
+2026-12-17T05:00:00Z,bom,94846,Aireys Inlet,-38.458,144.100,18,28,202.5
+2026-12-17T05:00:00Z,bom,94847,Point Wilson,-38.102,144.543,24,29,180
+2026-12-17T05:00:00Z,bom,94853,South Channel Island,-38.309,144.813,28,33,202.5
+2026-12-17T05:00:00Z,bom,94854,Avalon,-38.039,144.475,25,31,202.5
+2026-12-17T05:00:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,18,23,180
+2026-12-17T05:00:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,20,24,180
+2026-12-17T05:00:00Z,openmeteo,om0,Geelong / Corio,-38.13708,144.33961,13.4,31.1,184
+2026-12-17T05:00:00Z,openmeteo,om1,Mid Corio Bay,-38.207382,144.53441,20.1,37.1,202
+2026-12-17T05:00:00Z,openmeteo,om10,WillyWeather - Rippleside,-38.13708,144.33961,13.4,31.1,184
+2026-12-17T05:00:00Z,openmeteo,om11,Windguru - Geelong,-38.207382,144.41295,18.7,37.1,192
+2026-12-17T05:00:00Z,openmeteo,om12,WillyWeather - West Channel Pile,-38.207382,144.65587,20.8,39.1,202
+2026-12-17T05:00:00Z,openmeteo,om13,Ports Victoria - Corio Bay,-37.996487,144.55644,19.0,34.4,190
+2026-12-17T05:00:00Z,openmeteo,om14,BayWinds - Grovedale,-38.207382,144.29149,14.8,30.9,184
+2026-12-17T05:00:00Z,openmeteo,om2,Point Wilson (model),-37.996487,144.55644,19.0,34.4,190
+2026-12-17T05:00:00Z,openmeteo,om3,Clifton Springs,-38.207382,144.65587,20.8,39.1,202
+2026-12-17T05:00:00Z,openmeteo,om4,Portarlington,-38.207382,144.65587,20.8,39.1,202
+2026-12-17T05:00:00Z,openmeteo,om5,Bay centre-east,-38.207382,144.65587,20.8,39.1,202
+2026-12-17T05:00:00Z,openmeteo,om6,Indented Head,-38.27768,144.4865,21.0,42.4,205
+2026-12-17T05:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,21.1,40.0,195
+2026-12-17T05:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,13.4,31.1,184
+2026-12-17T05:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,13.7,30.7,186
