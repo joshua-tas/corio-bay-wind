@@ -836,6 +836,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T04:30:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,22,26,180
 2026-12-17T04:30:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,24.6,31.7,180
 2026-12-17T04:33:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,26.8,35.9,178
+2026-12-17T04:36:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,29.6,35.9,177
 2026-12-17T04:39:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,29.9,35.2,180
 2026-12-17T04:40:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,18,29,180
+2026-12-17T04:42:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,28.2,34.5,184
 2026-12-17T04:43:58Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,25.6,30,176
