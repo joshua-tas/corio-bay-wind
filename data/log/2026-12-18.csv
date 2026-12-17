@@ -338,6 +338,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T19:12:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.3,17,156
 2026-12-17T19:15:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.5,17.4,153
 2026-12-17T19:18:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.6,16.3,156
+2026-12-17T19:21:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.3,17.7,157
 2026-12-17T19:23:58Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.0,20,178
 2026-12-17T19:24:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.9,17.7,152
 2026-12-17T19:27:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.1,15.4,155
@@ -347,6 +348,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T19:30:00Z,bom,94854,Avalon,-38.039,144.475,12,17,180
 2026-12-17T19:30:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,7,11,157.5
 2026-12-17T19:30:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,17,22,157.5
+2026-12-17T19:30:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.2,15.4,158
 2026-12-17T19:33:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.5,16,159
 2026-12-17T19:36:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.1,17.2,162
 2026-12-17T19:38:58Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.0,20,178
+2026-12-17T19:39:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.8,17.7,163
+2026-12-17T19:42:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.4,17.2,163
