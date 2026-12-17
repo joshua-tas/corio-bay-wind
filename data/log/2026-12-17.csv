@@ -661,4 +661,5 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T01:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,17.1,33.0,198
 2026-12-17T01:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,11.6,28.2,180
 2026-12-17T01:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,12.0,28.0,183
+2026-12-17T01:03:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,24.4,33.5,184
 2026-12-17T01:03:58Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,21.7,25,176
