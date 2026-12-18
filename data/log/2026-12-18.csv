@@ -892,5 +892,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T06:10:00Z,bom,94854,Avalon,-38.039,144.475,16,22,180
 2026-12-18T06:12:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,20.2,25.7,168
 2026-12-18T06:15:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,19.9,25.3,173
+2026-12-18T06:18:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,18.4,25.6,173
 2026-12-18T06:21:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,18.3,25.6,169
+2026-12-18T06:27:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,14.5,23.4,163
 2026-12-18T06:27:55Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.3,22,154
+2026-12-18T06:30:00Z,bom,94846,Aireys Inlet,-38.458,144.100,12,19,202.5
+2026-12-18T06:30:00Z,bom,94847,Point Wilson,-38.102,144.543,18,23,157.5
+2026-12-18T06:30:00Z,bom,94853,South Channel Island,-38.309,144.813,19,24,180
+2026-12-18T06:30:00Z,bom,94854,Avalon,-38.039,144.475,16,22,180
+2026-12-18T06:30:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,13,17,180
+2026-12-18T06:30:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,19,25,180
