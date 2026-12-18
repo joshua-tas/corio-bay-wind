@@ -493,8 +493,10 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T22:45:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,15,20.7,169
 2026-12-18T22:45:53Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.7,24,160
 2026-12-18T22:46:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.7,24,158
+2026-12-18T22:48:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,16.1,22.5,173
 2026-12-18T22:51:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,18.1,25.2,172
 2026-12-18T22:54:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,16.4,25.2,160
+2026-12-18T22:57:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,14.2,23,153
 2026-12-18T23:00:00Z,bom,94846,Aireys Inlet,-38.458,144.100,9,15,202.5
 2026-12-18T23:00:00Z,bom,94847,Point Wilson,-38.102,144.543,15,19,180
 2026-12-18T23:00:00Z,bom,94853,South Channel Island,-38.309,144.813,17,20,180
@@ -519,3 +521,6 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T23:00:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,15.5,23.6,160
 2026-12-18T23:00:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.1,22,171
 2026-12-18T23:03:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,17.5,27.8,169
+2026-12-18T23:06:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,16.6,27.8,169
+2026-12-18T23:09:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,15.3,24,154
+2026-12-18T23:14:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,16.5,19,173
