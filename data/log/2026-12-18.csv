@@ -736,4 +736,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T03:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,10.7,25.5,169
 2026-12-18T03:00:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.7,20.3,161
 2026-12-18T03:01:56Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.0,20,178
+2026-12-18T03:03:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,13.2,24.6,156
 2026-12-18T03:06:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,14.6,24.6,145
+2026-12-18T03:09:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,14.9,24.7,146
+2026-12-18T03:15:56Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.0,20,178
