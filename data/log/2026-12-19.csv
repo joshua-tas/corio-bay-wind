@@ -457,3 +457,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T22:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,11.5,22.5,173
 2026-12-18T22:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,8.7,20.6,167
 2026-12-18T22:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,8.1,19.0,169
+2026-12-18T22:02:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,16.0,21,170
