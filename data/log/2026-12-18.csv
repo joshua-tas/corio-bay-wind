@@ -1191,8 +1191,10 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T12:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,5.1,11.7,176
 2026-12-18T12:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,5.3,11.5,170
 2026-12-18T12:00:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.5,14.3,164
+2026-12-18T12:03:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.7,14.3,163
 2026-12-18T12:06:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9,14.9,161
 2026-12-18T12:06:57Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.8,14,164
 2026-12-18T12:09:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.4,20.1,164
+2026-12-18T12:12:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.5,20.1,163
 2026-12-18T12:15:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.4,14.7,163
 2026-12-18T12:20:57Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,12.3,14,164
