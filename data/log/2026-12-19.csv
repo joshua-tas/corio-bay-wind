@@ -438,10 +438,18 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T21:30:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,14.2,21,168
 2026-12-18T21:33:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,16,21,167
 2026-12-18T21:36:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,13.5,18.7,165
+2026-12-18T21:39:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.7,16.9,157
 2026-12-18T21:42:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.7,17.8,154
 2026-12-18T21:45:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.5,17.8,165
+2026-12-18T21:48:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.4,16.9,169
 2026-12-18T21:51:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,15,21.3,175
 2026-12-18T21:57:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.6,18.7,167
+2026-12-18T22:00:00Z,bom,94846,Aireys Inlet,-38.458,144.100,10,17,202.5
+2026-12-18T22:00:00Z,bom,94847,Point Wilson,-38.102,144.543,15,19,157.5
+2026-12-18T22:00:00Z,bom,94853,South Channel Island,-38.309,144.813,17,20,180
+2026-12-18T22:00:00Z,bom,94854,Avalon,-38.039,144.475,14,18,180
+2026-12-18T22:00:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,11,17,180
+2026-12-18T22:00:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,12,14,157.5
 2026-12-18T22:00:00Z,openmeteo,om0,Geelong / Corio,-38.13708,144.33961,8.7,20.6,167
 2026-12-18T22:00:00Z,openmeteo,om1,Mid Corio Bay,-38.207382,144.53441,11.4,22.2,176
 2026-12-18T22:00:00Z,openmeteo,om10,WillyWeather - Rippleside,-38.13708,144.33961,8.7,20.6,167
@@ -457,4 +465,5 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T22:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,11.5,22.5,173
 2026-12-18T22:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,8.7,20.6,167
 2026-12-18T22:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,8.1,19.0,169
+2026-12-18T22:00:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.9,20.3,150
 2026-12-18T22:02:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,16.0,21,170
