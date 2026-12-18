@@ -250,6 +250,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T17:42:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.5,16.1,158
 2026-12-18T17:45:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.1,15.6,164
 2026-12-18T17:48:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.4,15.6,172
+2026-12-18T17:51:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.6,14.2,176
 2026-12-18T17:54:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.1,16.9,177
 2026-12-18T17:57:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,14.4,19.5,173
 2026-12-18T18:00:00Z,bom,94846,Aireys Inlet,-38.458,144.100,10,17,202.5
@@ -273,6 +274,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T18:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,9.1,15.7,185
 2026-12-18T18:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,5.2,10.1,195
 2026-12-18T18:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,5.2,10.5,202
+2026-12-18T18:00:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.7,17.7,169
 2026-12-18T18:03:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.9,16.1,169
 2026-12-18T18:06:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.1,15.6,168
 2026-12-18T18:09:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.8,15.6,172
+2026-12-18T18:15:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,8.6,12.9,170
