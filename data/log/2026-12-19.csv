@@ -579,3 +579,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-19T00:15:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.9,21.5,154
 2026-12-19T00:18:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,12.7,21.5,148
 2026-12-19T00:24:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,13.4,19.9,160
+2026-12-19T00:27:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,15.8,22.2,172
+2026-12-19T00:30:00Z,bom,94846,Aireys Inlet,-38.458,144.100,11,17,202.5
+2026-12-19T00:30:00Z,bom,94847,Point Wilson,-38.102,144.543,13,17,180
+2026-12-19T00:30:00Z,bom,94853,South Channel Island,-38.309,144.813,17,21,180
+2026-12-19T00:30:00Z,bom,94854,Avalon,-38.039,144.475,13,18,180
+2026-12-19T00:30:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,13,17,180
+2026-12-19T00:30:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,10,14,180
+2026-12-19T00:30:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,17.2,20.5,175
