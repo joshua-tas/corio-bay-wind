@@ -1119,6 +1119,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-19T11:15:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.4,15.4,155
 2026-12-19T11:18:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.8,15,159
 2026-12-19T11:21:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10,13.7,163
+2026-12-19T11:24:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.1,14.8,163
 2026-12-19T11:26:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.8,14,167
 2026-12-19T11:27:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11.2,16.5,166
 2026-12-19T11:30:00Z,bom,94846,Aireys Inlet,-38.458,144.100,8,11,202.5
@@ -1128,9 +1129,27 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-19T11:30:00Z,bom,94857,Geelong Racecourse,-38.175,144.371,7,11,180
 2026-12-19T11:30:00Z,bom,95872,Fawkner Beacon,-37.863,144.923,11,15,135
 2026-12-19T11:30:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.8,16.5,158
+2026-12-19T11:33:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,8.6,13.7,160
 2026-12-19T11:36:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,11,15.4,170
 2026-12-19T11:39:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.5,16.5,162
 2026-12-19T11:40:55Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,13.5,16,161
+2026-12-19T11:42:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.8,16.5,158
 2026-12-19T11:45:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,13,17.9,163
 2026-12-19T11:51:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,10.1,15.6,161
+2026-12-19T11:54:00Z,pv,pv_geelong,Geelong (Wilson Spit),-38.1795,144.5962,9.9,16.3,158
 2026-12-19T11:55:55Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,12.9,17,158
+2026-12-19T12:00:00Z,openmeteo,om0,Geelong / Corio,-38.13708,144.33961,6.2,14.8,166
+2026-12-19T12:00:00Z,openmeteo,om1,Mid Corio Bay,-38.207382,144.53441,8.2,15.9,170
+2026-12-19T12:00:00Z,openmeteo,om10,WillyWeather - Rippleside,-38.13708,144.33961,6.2,14.8,166
+2026-12-19T12:00:00Z,openmeteo,om11,Windguru - Geelong,-38.207382,144.41295,7.1,15.0,171
+2026-12-19T12:00:00Z,openmeteo,om12,WillyWeather - West Channel Pile,-38.207382,144.65587,9.8,19.2,174
+2026-12-19T12:00:00Z,openmeteo,om13,Ports Victoria - Corio Bay,-37.996487,144.55644,7.7,13.8,171
+2026-12-19T12:00:00Z,openmeteo,om14,BayWinds - Grovedale,-38.207382,144.29149,7.2,15.2,170
+2026-12-19T12:00:00Z,openmeteo,om2,Point Wilson (model),-37.996487,144.55644,7.7,13.8,171
+2026-12-19T12:00:00Z,openmeteo,om3,Clifton Springs,-38.207382,144.65587,9.8,19.2,174
+2026-12-19T12:00:00Z,openmeteo,om4,Portarlington,-38.207382,144.65587,9.8,19.2,174
+2026-12-19T12:00:00Z,openmeteo,om5,Bay centre-east,-38.207382,144.65587,9.8,19.2,174
+2026-12-19T12:00:00Z,openmeteo,om6,Indented Head,-38.27768,144.4865,7.8,16.3,172
+2026-12-19T12:00:00Z,openmeteo,om7,Barwon Heads,-38.27768,144.36487,7.6,15.0,173
+2026-12-19T12:00:00Z,openmeteo,om8,Windy.app - Corio Bay,-38.13708,144.33961,6.2,14.8,166
+2026-12-19T12:00:00Z,openmeteo,om9,Seabreeze - Corio / Point Henry,-38.066784,144.38762,5.7,13.6,165
